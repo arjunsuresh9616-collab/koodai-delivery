@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Koodai Driver</title>
+<meta name="claude:search" content="Delivery partner phone app: go online, accept or reject timed delivery offers, navigate to pickup, confirm pickup with OTP, capture proof of delivery by OTP, photo or signature, collect cash or UPI, and view earnings and scorecard. Like a Swiggy or Dunzo rider app.">
+<meta name="theme-color" content="#5a2ee0">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAouklEQVR4Xu2dCZxcVZX/z73v1dZ7d/YASSB7TAIYFsGlQYGoHwbEocMS0JGA/scZxRmUUZDpxGX+Ojrzd8YNg44LAjGNuIwiyKiJCn8hrElIIIRsEBKydKf3Wt67dz6/8+p1F0l3VXV3dferqvvVfIBOd/V9951zz7nnnnOuoDFCkxYXNG6wJm88rFtohev/2qYmbUVePLjQEtbMpO5+iyA5X5I9y6WkJTSdTkJaRHqMRmkoNIIkaVIvCLK6NDltgkJPS7KekVrsdYXe8uPN07r7f6cWjY1kXbCR1BoSqtBjGQgx2r+kmbTc0LhBbtx4oeP/rpVLXjlZSHGRIPk2pdU5mvRcS4SiUthQFNLk6YerEmSEv/iRIkxCSBL4n7BJaYeUSmitxR4hxJOCrD8LSz9y9zPTt2cujNTSQpmL5WgwagoAwd/WRKKlRbA0X7345Slhq+q9itz3ae1eGLKqqokEuTqOySBFrhZaKBKCrQV+RpCQo/HQhrFFk4YJZzMu8B/QA5h2ESFLRkgIixJOuxIkHpfC/pnjqv++b+tJL+D7IQsrmlpkS0u/11BIRkEBtGhqIukL/nVL9y0WIvRBRc71YVk9RZFDjuolrRwX06GFljwfkHdDWaGJlNAa2qGFELYtK8gSYUq6XQkhrPUk1N0/fvakR3xFWE0kCu0aFVToGhv/YPuuDgRfk/WPQuiVIVkdTqlOUioJocf/JXlCbzD4wEIo6IMQ0g5b1aR0ilzlPiKk/oqvCNgztrSQYltSAAokhJpHI0jo65bunEyi4rOCxEcsGQkn3Q7SWjtCkGWE3pAncJQUXKWwrJLYFSqd+k1Su7eu3zxjKz4DLnYhrMGIfWxoJLQRwr9y6b4biGLP2DL2MVcnwknnGPx/Nm9G+A1DAF6xhX1Cyu1yU6pbWSLynrCwnrp+6YHPNy17shbCD49jCJ85ICOyAI2N2t64UThXz98+3YpW/1dYVi/vc3WEhHKN6PMNhn4HSbtQiohdTym3Z4eixA33Pjfr0ZG6RMMUUC2a0xuSa5buWm5R5Pu2FZuWdNodLQiaO8zPNRiyorVWrm1V2ForR5P7qXueO+VrI3GJhiyo8L3wC2GCrl26r9mS4dVaK1Iq7nqHVgbD6KK1UkJIGbHqKOV2r084e/+2Zdv5rZ418MLu+TIkBcjceKxcum9t1J5wU69z2EWs1sTsDWML4kXajYUm2UmnY1ObPrr811uWtg1VCfJWAF/4r12yuV6KCXfaVsWKhNOeEkKbDa5h3NBap8JWTUjr1DNJ3bFq3eZ5zwxFCfJSAN/teWnJvloprIfDdu3ZvanDDuK14/bkBkMa7AvCVrWltNOWcrsvWbd1zpP5KkEeYVAtqNnz+YnoLhZ+53DSCL8hKAghraTb6Qhh1VtWdD28FOwF/IU7GzktgK9JK5fuXRuyam5KOG1m5TcEEliCECyBSmwSyY73/OiFha2egA9+apzVAjQ3ahuadM2Sl1dH7Uk3eT6/cXsMwQSWIOV2OiGr5mw3XLkOh7PISxuWBfBX/qsX77g4bNf+1lFxh0iZdAZD4MHGOGo3hOLOkTX3bZm9Ggv5mo2iLx0/k0FcIMT6hUIKsyXDzwlhTXZ1AukOeewZDIYgIFxbRq2k037Juq3zHhlsUzygQDcRCWwgpLTuDlmVU5SKI1fbCL+haNCkhNKutmTs7qZFu6cuakG2qXeIm8kJX2BNIeG+uGT39RGr/uKE0+6YE15DsYEF21VxN2zVTLFt+hKimOubTvR4jnOBkOOzWry05IZaIeQ2IeRk5GQT5RMuNRgCiWuJmFCq64J7tsz+0/Gu0BssAHbMa2iN0tr9fNiqnuqqBNL8jetjKFq0VkIIIZWQX3v3nB2RtCvUt/D3CXdzs5aotFm5ZNd8S0Y+knDbOeGoaJ/cYMAJgJBcUxC1Gt5cF7OvhiuUGRrtE/Bt27hWUbukb/PSTV2vyMtgKHqEcFQvSi0/07RIh9dzSaVnBVgB/NX/+jN3L7Rl7Kqk22FWf0PJABfIUT0qYtXOD1n7rs08IPMswAYuUtcpR98YkpUR5Fub1d9QSqAnkdaO1uT+HZ7L2wuwiwNTIHTTGa9NCrnOVinlJC/yY6q6DKWFJq1sEaOUjl+8bvOs3yMiJJsb0a2ByHYSl0bsmsmuSqLlhPH9DaWHJmXLqBRa/w1bgUMbhL1tY4tnCoS+EidnMBUGQymC1jwp1Y1/XnLD/O3VazYu7JLovfjBRbunCmG9w9E9kH8T+jSUKEK4OqFCVs2U3lj07WjZw8KessXFIau2SnntCo0JMJQuWij0IiVN78dDsgJoIRrTnk9B2s0ZDEFFCJLcdVzReTgTkB9epkOk3PPwRfxlUAduMBQGIdGNXAhrthR7Zsue1CvzhbBn44tkUp4NZYDSrrJlLCIteYFU0pltiVBEE6c+GAwlDx9+obxF0AKplTxdyjA2BWNyJY3BMN4g1o9baoRWZ0oivcTIvqGcQOoDsh000RwowBw03jUnYIbyQQitUySFPQ3XExnXx1CGeMlxuMPydA6BmgiQoezguyvNPbyG8gV7gPJ9ekPZY05+DWWNUQBDWWMUwFDWGAUwlDVGAQxljVEAQ1ljFMBQ1phL7sqYQha/6iI9TjIKUKZoReQq7TW/HKnwot1CkV6RbhSgDMFqHY4JCkck//uwLUG6eyw+o7dLFaUVMApQZli2oI6jLl2+qp4u/VANKVeTtIbXCMTvntzTqei2qw5QZ5tLdghZlsUzqUYByhDfAlTWpFPBhif/fcD9GbYVGWeMApQByPcFmSsz9gD4b9fRbBWGg+8+OQPev1gcBF4BhNAkhAr2CqOJFEor+i8eCQwQ0s42b/7ssKBYJTasXvUHvub/GS4j/fnxJtAKIKWiVCpE8UQskMKVSSScoEgkTkoF42gFgumkNNU0WHT1zXW0c0uS9u9K0uH9LrW3upToKSJHfRQJrAJA+HvjMWqobaV3Nj5EExoOE7lWoCwBuxRSUU+8gp599lza88qpFIv1BEJZscInE5pmLQrTZatqWYRcV9PBvQ5tfTxOJ50W4q9JOTz3p1QIpAKw8PfGaMGc7XTLzaupfvJrwZ5vLeiapu/R939wM/3m95dSZUX3uFsCIQS5KaK5SyKkXE/4Q2HBgu8LPyj3258DpwDw+eH21Ne10T/d3EzVE46Q216POzwCrASCLDtFN930r3Tw8DR6duubqSLWM75KoL3N7cz5YW8TjP0Jrorm/YomKUwVOAicAmD1h89/UeNDVD35ADnt9WTbwQ8zuE6IrFgPvevtD9PTm89Gz4FxVVjXIYpVCzpljufqcNZXetNrjTTuWUIETgEAoimTGg57By2BXvn7QaQKe5SGuqNkSWdc9wG43Dbeo2jWwghNOtnmVT+fC2/hJg1Fb/0wqOsWr0YEUgGA49rFt04JTa4Lf2OcN5YcASL29XEyiz0AWuLnAuHR4VBTLwIVnBgKgVWAYln5jycI48YGGAddC8+Kpi3q4Fc++6t4vEfTb+/r4MhRvpEh/2fxM8l4/j8XJAKrAIbhgzvOw1FBpy4I84dAIQYDigLrsHd7gu787FEKRzwXdEgI4rQKRJSKKQ8IGAUoMfgAzPEOwKbO8l5vtlCnTluHPS+mKFYpqaZBDt2nx+27RboPMApQYkABUknNwl9Va+VMd/atw/YncYqtWXmwZygXgnFubygYQgpKJYnmnxHl+D/SnbMB64CUif27UmTjmojxjd6OOUYBSo10gcvMeen4fxbY/xdEHa2KDu93KBTyDsvKCaMAJYbrKKqqlTT3jAg/WbaIjr/av7wlQR1tiqwiK2YpBEYBSgi4M6kU0YSpNjVMTW/vsgR0vA0w0e7tSXJTSDsfYvSnBDAKUEJwBCipadqpIYpEBam0izMY2C9AB3ZuSZAVgv9fZv6Pf1G2oTTACo4IzrzTPfdHo+vDIPjpEb3divbtSHKmKPYE5YaxACUEBB5+/NyleRyApXXj0CsOtR9RvAEuQwNgFKBU6DsAq5c0PV3sks2l963DKy+lKN6tht0ZotgxFqBE4AOwhKbps0PUMNnLAM1a7JLe7z6/Ke5FPstv/8sYBSgRsKFFBuiMuWEWfJzqZgPhUfj8r+5Mko0NcI7vL1WMApQQEOhZ6QS4bAda/gFY6yGH9r+colCkPP1/YwFKCOVoqqiWfREgWIRsESAA4ccBmG0bBTAUMez/pzTVTpQ0dWY6AzSPAzBkgCIPKJuylDrGBSoB+AQ4qWnGvDBFK2XuA7C0dux6PsGlkuV4AOZjFKAE6GuBsjTC1iDnAZhFlIhrzgEqZ//f7AFKhYwWKCBrTk86ONR60KG2wy6FOAJUKhMxdIwFKAFOaIGSxf/3w6MvPZegrmOKLLu8RcBUhBUYuCCWjT+CxFBra4eBkJr7fM6YEx5SC5Td21NeqLRMD8B8jAIUknRD2mNHFCWjLndgG22kTdTZ6tKyd1ZwCxTU5ma7rsiP+Ox9sXwzQDMxClAgOO0AtbgzQ7TqszUUsqOkx8DDxO+Nd2s6szGW9v+zt0BB1KfzmOISyHLNAC0KBRhya45xhiOLCU2TZoZoxSWVRIQ/Y0/WCrB0C5TXdqWo9aBL0QqvZqCcCawFsC2n+MpT0ZAq6ZBCK1M/32CMgODn6vTc1wLlhSQnzsWqkDQ0+m5akAmkAqC72uHWSd4NnmOwkSwMOFFySUSn8CY4dzrm2NPXAuWpeLqJVXkLPwicAuCGlWiklx5/6q101aFpXnv0rqpxbY+Og6PBY+v+XaEpL/94yvvTkh288Ip/Yrz3hWRZtkAZiMApAFb8UChFbcfq6cv/sWb8L8jA5rZTEaWyxQwR+6wgmvclopplafcnePF1eGVIfFtyXoz2bE9SrIKojHpgDYi4dumeQNrBzCuSzlr22JhfkQR/Gd2Se7oUve3SKpoxL+S59cfLNUtVJVF9I1FsJhFhVxk84Qd+M1vc6/uJ9+7ne31xXlHOnlDgLIAPXKFYtJc6umrowd9eMaZ7AQgEBAOCMu/MCF32lirSeQV1giv8AJEqnBojbfrdK2vo+//SSvWTJF+VWq4EVgEAlAC3w1SH2sel/3xFlOjWr02jqkrXu1F90IU9ffVKQFf+TLhdoiJ698pq+uMvu+i13SnuJF2u+UCBVgDPbMNE53G7QwHB6t9+xKW/ua2BTpkb45tT8r08YrzdiVy9rfD3UABYgSv/to7+9e8P8XmAW6bnAcF0VscRrJDdHS4tfkuULltVw3128r0wwnczMi+gHut/z0cBLa4ZJjp3eQUtPT/Krl4+VyiVIoG3AGMJr44uUTgi6aY1E9gS5Oqu5pkpL6kMwtfd4QlTPoJYMPjAhFh50eM/J/h+RZwKcd0t9fTZaw/m/JFSxShABtLqd31QXJ6P6wNB5z+upv/7kUO0c3OCIrGxj6xAeXFN0T99ewotWObdDczXow6C1zqdaMFZUTrjHTF66vc9VF03jMsxihyjAGmG6/ogvx77g5/d1UF/ebibaidYfEPjWAPlhfVp+eYxuv27U/L79emzupX/WE/bnogX7S0vIyEPe1n6DOT69AV2sgD3CMKP3Jr1Xz/Gwo9zAqQlj/UfuF11EyxeyR/9dTcrdK5ri/Az+J5TF4Wp8X1V6QKZ4J1gjyZGAXBsZQl++Ss+Vtfn+uTaFLKPrxFX13RX81FKJtBe0DsE7nOLfPdojP4JaxSKCvrFd9u9bg/pfUk20D0FY37fjbXUMMUiJ6lyRpJKibJXgJG4PvjZX36vg7b+JU6VNda4360Fi4RNMModf/3DDlbiXOnOXhc5oikzbLpsVS11d+qy6hNa1gpQKNenqk7mvItrrMCBXaxS0K9+0EFd7flFpHzLddGKapp0kk3JePlYgbJWgIK6PgHJJsA4wlFJh1916Dc/7ug7+MqG7ypV10u66mN1lOiFFRgrlR1fSlIB8EJh/vESEcvv+2N5X4fZx78P58ALfnbQXJ/jQfgWF1f/fG07HdiTGpIr9M4rq+i0N0Wot1vzRh6b/Mw5xLPzHJbIXrlkFMATatHXJry7U3HtK1Ia/D/og4mvJ3s1d1LOPPAaTtQnSK7PG0AyX8gLi2KPks9mmAU6nQS44uN13Gmiq92l9tb++cM8Yk6RIeu1VPQWkmJWhqI/B2D/VRO/sFRS8SHUlJkhmjjVoikzQjRpuu2t2hIC4dKeF1IsGDueidN1tzYM6cDr+KgP8mmCeqk0olNQ0N+1dHKIM9/DMczluRdX0OU31XDt8MKzo14r9fSN8kcOOGxVDuxN0dEDLisC5pwT6hDtGvsjkBFRtArguzkQZmEJmv2mML3tr6po4VkROmVumC+JGwxEPQ7uTbGCcOqzldue9x14fceL+tROtAKfRsy3xqQ0/fTOY3T7XfkdjvnWYtUdE7IKFjbYOP947s+99OiD3XRwT4pdJWzAObEuIHuiXAS2ICYbMLvJhKZ4j6ZlF1bQ5TfW0OJzY2/YuPXH4/vfBMoaOTltiI4fFAZ+L174Z648kC6RHON8n2GCccOfb/7hVFpyXjRnioSPHz7llT9DmHkOj9sD4KK9x3/bQ7/6fgffOFlZLfvSroNO0SkAhB9+KOLWV99cTxdcUdX/0lDfl07Nz+WXDljdNQC+WYcg/PPKg/TC0/FAuz7HAwVAasbMBRH6Uss0krbgw6+Rliz7h3t+Eh6A2/Wzte30wLfbuVs1W4OA11wOcS0cX+DvQ/jPvqiCvnT/dBZ+CLK/Wg0lQpGvFSiGqE82+HCsSnKS3v9/uMdLfyiAn54ZaYMyYPGBK3nlR+to9d1TafqpIQ44wC0KMkWjAFj5EYV47wdr6La1U6gOPrjruTO50haGi5/rgy4KyPUJbNQnBxBOFL3c829tdPSAU/B0bVYGnBukSy7nnRGhf1k/jRa8OZquO841wvGjKBQAfXYQwsRR/U3NE/iFYuXP1gNzpHABORH1dilauzoj16dINneZYMzI/T/0Sope2+2k7xAY6QwNDN4V3g/OIZCVuujsKAcqRvNdjYTAKwBMaMdRRRe8v4puZOH34s/5ujDDxd8jvPBUgjY/GqeqWul1fCtCeAFpVfSRz02kJefnvxEeLn7dMcLEt901hU46LUy9PcE8XQ60AngRDGzgwt7Kj7Yk6UjOaOMXjEBgLr66mtqPKj5cKjZ4AWlV9M6mKlq+sjrvKNBI8VOtYQlu/upE7kcEy5ArODHWBFoBfDfkw5+bwBOJiMNor/yZ4GUhHQDF8VNnhIouScyrElM89g/d1tDXF2isgNuDyNDsJRFONedy0TzOXMaSwCoAVi7k6L+rqZredE6UJzLvBK10VGKk/jqUDX10auolrfxkPbchH60N92jAIdBuzWOvafDStQuxgORKsc4EAo/vR4OBOUsjvKcK0hwGUwEQTUhpzk7ExLElyHLvbSZ8FJ+OShTC3GIVwws8b3kFN8nCoVIhhGi0wRgxVowZY/ciWoX5rX7Rfz4LjHdpn5eUePmNtX2FOkEhkAqACUbC1RnvqKBps7yWhPmsGrxHgKekiB6+r5OefyLO8zyi/JT0rYt2WNCF76/iwvOhtEkZLzBGjBVjxtj55sgCbGFw+r79yXhfu5d8lMDP1zrnogo+H8ANlYVYnApBIBXAO10U9K6/rso7p8Tr3+OlK/zdRa/Sgz/s4EQ33yKMBPZbNdF5766kidNtSiWCXTAC4cIYMVaM2Z/PkYI5DkWIHr63k26/+gBvrvPNNEX0DklzyNdC4mJQ9gKBUwB+eUlNE6ZZNPeMiJfakGOUnKtjEe16PkmrP3CQr//51Dcm88aZW/aMcOXjyjFNVDfJotlLwt4KFriZ6wdjwxgxVoyZF/8RzgHAZ+C0d+Ut9bTjmQR9+srXOF06Hyvrt5c/463RfosUAAL3GvHykOh26sKwl3PDoc/BZ4r3B4J4w/yVvz9Eh/c7nMl48pwQF4bk4zrlg3/59MJlUT4PGPy+gPEHY8MYMVZPOAtzeucFBTSXTV53az29+HScGwKwFcjx2P6Cccq8ME2cZvEiVwilHCnBUwAhyE0RVyV5G6jsU+sryMPrOmnfjiTNXhym91xX7c1LHrfL9CV15XqB6beFtGsklHn58cEEY8MYMVZv5c5z+c/xSN4je591yTXVNOf0CLdgwV6LC/CzJL6xFVXEB4pTZ4U8BQiA9AVgCMeR9v+nzwrllC68ELg+qGH9/f2dnKuDIg24QUjLxQkoJ2plOfbn9Og85MP/nokn2exaYSXM5+fGGowJY8MYMVZPAfIcRbYLttOHWJjTV3em6D9vOcIhVoA9QT74awbeLcLLeSvmKBI4BeCLKUJEk0/2YnbZJonTFYjo1ZeTLPihkJerjpTlO649SPd/81hfBOn4tFx/5UfG4nOP9noGI1t+TFo46idbVFHtnWoGFYwNY8RYvUkcfKT+czyyrpN2bkmesGD4f4+FpqPV5TsFbn3/a/T4I92saKgE2/V8gqNDfrRnUNIaMOUUL7IXBAKnAJ4kopIp/+mJd2ly0j4l5hh7B5jku7/SRp+99gC9DGuQLp30rQHSnLEyQkme+aOnAPhaLrByBeXlZQNjxFhz4btyCBz8fO2xvqgOFxSlgwv4nAfubKdbLnuNfvld764GPplPWxdYYJzb5Auq1IJCMBUA3dqGMrLjCjz8whi0KtzxdJy7H2daA/ifiGa88lKKe2nCL82XIY1rnBnKWGvqLfrd/V2049kEF8z4CYePPdhNt16xn3705VZObUYDXV4sMiwgu1j5ullDfbejTP5vfozJZ5XwfdupMwbwy9NtC2PHWQPsDZAaDPP9neYjvOGeOT//zaLj6KKxABhrLnwXc8b8EMfq7//WMRZ+FNB8/kOv079/4jDt25HiVArkRWW6kph/vKcJ02yuN/AjcrnI592OFYErVUDKAw5x0L1hyfmxvm4EA+G39WuYavOR/9Mbetj31Rmr0/HW4ParDnByGzZwz/6pl2YtDNP8MyOeOc+yHPi3rB/c41D7UZeL7vPwmMYczv0PCR4jxoqV3R/7YHMIUMSChQAF/1/92CHeFyG0jMCCv5gcD96VkyQ668IKTnWAcmRLt/DTWXZvT5LkAEVuBR1tAmkBIIgH96U3AblMa/oc4IoP13qRhYFmLMMawPX57uqj9MB3vA3yxVdV8+rG1WVZzxu8l3XoVScdwss1sPGDF5Gk5rGCbILGUSOXeA5wcR42upt+18OW0auAGziKBvcKCxVW/+XXVHsRuRzS5FsMtFax+TLx8Zsjn8ApAHc4DhO9+EyCTWWuvBu/+AKVR0i2ajvskh0a+GVwuoRNVDPB4tXtzHfE+LI4v+tDVtLy/vymuBfMCK78991Wg7F6pi37o/lNdDEXyLxFDlEYl3wMEqnxAwpojfKBT9ezorCVybaApP8eB5X7X05ROOJliY43gVMATBQ6tqFvz5HXvPK9XBOFxRjf86HbG1gJEBL1E67wsri1nyX4RUOp0Ddz0TlR+sx3pnDEKJ+zACgi9g0vbU5wPkw+EaPxgheRCPFYOY08h7Xi5ycvenbzv02iuadHuHYYFpXbS/rtEdF5TxJ1dSgOe95wxwRqvLyqLxUlG/587dyc9Eok7WCIXjBGcRyovMIK/dhvejwTnmulSB9m4ftQNvnJb0xmfxYpFagl5taIrS5Xl9VPsukDn2mgO7431csVyrFyAT4EIqIXn05wgXwk5v1cUMHYMEaMFWPG2HOdW/hZtMjW/Nw90+j6Wxs4HR3vwW+P2NHmclvJNzdW0Jq7p7LbmZf15P2Vt0n+86+7vPOCIPg/RMHbBLPApS96+NOvuuivbqjxWmvkcDv8UBwmGe1SsDK9/HyCXno2waY6FBE0Z0mE5iwJUzR9kZxXZ5BbjPllCUEbft5FqQT63Uhyg7gDzgCrPnx0jBnWzhO47L6QrwSI6KCCCy7R9icTfNDon6/MPyPCFV7+wpBPkZKfrnJgd4q2PBbn+culkGNFYBtj+Q2wbvnPyfS2SyvZHOMYPh9yXRDnV0blkyLgv7zX9zn0ycv355X/HiTwjF/9xUncSCyfjSpb3HSPz8GE2z9Fz7Xp9fGjQ2ubj9KDP+rwgg55hGjHgjzWv/EBCyxWbcSl493KW53yjBrwi0vnACEjFJONP9xOJZ0/lI/we+6Xd2KMAzOvvUeQd79vBGP1L87LJ7HQB9/rpzVgzvz5w1z6C0K+wu81zPLqNDY80NWXRxUUAqsA8GNhinc/n6SffP1YX5eBvEnfEZDZ3x4vNV/BB3jxcL+eeKSnL9kOQlAsYKyI0CBREM/AsfohrLy+IvTfr+AFEvLFsxTewoPVPxH37lELEkN4nLGHC9IbJP3yux0cm0bseKxOEXnlsgWH7e6846h30hngje9g+AsJngHPwpd/j1EiH9+zbAu699/baNvjuEctOL6/T6AVgF0QIgpFib512xG2BnwcP4RVbDj4e4ieTkX/7x8OU/tRh9Mn8nXBggSfDIdxMuzws+CZ/J5HownSMNAL6A8PdHHD3Kp6pJCP5m8cHsFXAOW9QPiyn7vhIJc9DtWUDwU/9g1B+cKNr3MBOOf/j9GqORpg7HgGPAueyVeC0RBIKBx+Hwv/T7vo67ceZusZkKjnCQReAQA3d40J6m5X9MUbD9Lmx3r7ug7nOiTLF7/LNCJNiPh8YdXrtH1TPB2xyPdTgovnTlr8THg2PKPfx7NQrp1X5OJtehHt+eZnjnDIkzfgAd06BTYMOhAw3YjDY4W56uN1dMWH67yqr/Tl1Mdf3JAPrEDpyBB47Dfd9L3PHaVjR9x0xCKfTykeMF+wpuiuveqfJ9D576nsW2T8wMFQ8Cvu/CS4Y4dd+sGXWnn191Ongyr8oKgUgAcMm6WJD7fQaey6T9bTGW+P9b0zX6D5ewfIU89c7TIjEq/sTNE9X22lJ/6nh6uc4HaN1WZxrMFzI4sz0av40PCK/1NHp8zpL0Hte+6BykX9W++R15/RsQPBiT//qpvW/ccxTmNB8GI0XKxCU3QK4IMVB53PwOlvi/HJ71nvjPFlEPmCzTQKuv/4y276y8Pd1NOhvPSI9EsuZfz8JywklbWS3rK8kt5xWSUnww3lUovW1x169MEe+uMvuviGevj7yOUqlnBx0SoA4BZ9RLypg9Aij+W0N4XpTefE6KTTQtQwxWJT7xdq4EDtwF6HX9rWx+P08tYkd5KAWwXBH4voSNDwnxluEQ4eZ8wL05zFYU6fmHyyTSfNDr3h8A+uIZIUMXfYVKMe+MgBl62mHyoOsstzPEWtAD58OMOdkDX/8U97cVkbLIKvABB0JMch14ijSxHBhS1cWFPEUZ5CwCe/ymuohXmChUDIGbdh+r1A+cKQbsXK4jcji0Sl5y7q4qiUO548s2uCjR8JwovASsSkw3Eo8OA3l26wW1HV79j6OS+ZFWTlir8AoH0hhy3TOUGIvHFBTXoO0dIQ1tKP7Hhhz4CGePKgJBTAhwU6s1hbEtnH5cIXKmxaqnBELePhvATE/vwn/F0pzWFJKcAJvPGKW8MwKCZ/fjjkHzIxGEoQowCGskYKowOGMkYqcl+UIoySueLdyhsMw0JrxEi6hFcYaxTAUFYIsljyW3MVSxsMpYXWWPQVqQ5JwnpKCptEUPpUGAyjDKLjcPsF6R2ShLtFae4pWDzV3gbDCMBij0VfC7FZaq12KpUM4CX2BsPoIohelE6qapvS7quWiAS4bsdgKCBCSMftdaVWG2XLtildQohNlowiDlSEfQ8MhqGgNRZ7pZ1XE07P8178U7t/FsIyqTOG0keTwmIvpHyyZdviLlYASfRQ0ulICRG0tkUGQ2HxDrsECeH+N8t+M2l5z5ZTdyidetqWaApvsuMNpYrWUtpWym3vijr6IVaAA8ueQsNA1PM8YImIcYMMpYsmFRIVpJT7p+9tnf16E6235NpLl3EJibBCP0u6XfG0G2TSIgwlh3fRvSBt6Xvxr4cam4SkNUKtb9LWfc+e8pKixM/CVo3Qxg0ylBpaK1tGZdJt3xU5Ju/XpMXGjdLhTXBL+mGlCK1VOoU9gqkTMJQUyHa2Jfdo/NEP954aX91IfE9NX/oDNsNrSKhrluz6Q9iquSDldrqE2KjBUPQg7TlESrutOtS74L6n5h/1HknovpV+W5OnDFKG1vhXAhkMpYDW5IYkXHvnG/c9teDI+iZ4OMLbEmQ+YL8V2P1w2Kq5JOV2GCtgKHaUFCGhtXpdRsTi0zbd1baGVqPPCyvAG339Zu9ZJemPuzqRTHtAJiJkKFq0VtqWlcLVqU/fvenko9uaVqMxVJ9Mn5ACjYjQihbhXr101xdj1sTb4s4RRwhcL20wFBlauSGrxkqqrj/N2zzzgm1EooXEG3oAnhDtWdFCCq6QFa35MkJGtlVha11KrZAM5QGqvmxSOulKTZ9AgGdR84nezADhTs883PPExI6U7l0JLZLCLoN+yYZSAhvfsFVrpVTPJ+/ZMuvppiZtrVkjTsh2HjDeD21pbNT2+i3z/oIPwAdpTSV2VYShVNFaORG7zk44rT9dt2XO15obtd3S8kbXxydrGSR+cM1G4Vy7ZPf90dDEv+5NHUkJIfpvUjAYgoZWrm1VWa5O7tbKXTZ3y4z2NV5r5AGDOVlPfNdsJBf7ASJ5U9Jp3xS2a0Jal3sjcUNQwV5VyoiltdvmuvEV926Z2eZFNgcWfpAj5cH7QXyQ0q3LXdW7JWxVWzAxQZ0EQ3nCwi/C6PfQk3Dal6/bOufJwfz+THLm/GA/gA+6d8vSNqUSK5V220JWFSJDZX6lhCEoeMIfkiGrQjq6+6Prn1+w6cPLngwN5vcPSQEAPshTgtlbEs6x5Vqrl0LGEhgCABZiS0akFOHOuNu2at2WOT/E3nXtU2el8hnekHoBQQlYGRZtbYjYdQ+F7Jqz46mjZmNsGBfgioesaltrp82hjnff99z8JxC93LhR5O2i53SBMvEtQcu2xa3YE6TcroejdgOiQulbtwyGsUADJ2LXQ/hfgs8P4YfbMxThB0OyAD5+0hz+e+WSvaulFWnWWpGrEo7A8ZvBMFqgWEsIGbHqRMrtXt+VfPWjP3/h3KO+dzLUXzssBfDQoplIcA3B0l3LLYp8P2RVTYu7rXxnqRB8d6PBUBC4fT9Od+1qW6mUo8j51D3PnfI1fHhT03qrpWXFkIV/2BYgE9/nunr+9ulWpOYLUsgPIYs05XZBU4V3CanBMFzg7ZBrybBtywpyVfx3Kd17+7rNpz3e3KzlmjWDH3LlwwgsQD+Z5mflkj3vkjL8RVtWnOuoXgzY1WjDYhTBMAT41mFuYhWyQ7IaC+prmtw77tk847+8Vd8LyAzhIwekIArgoUVj4wZr48YLnWXLngwtSE29XgrxD5aMLUb36ZTq0kILF7cScGm+wXAC7Obw3tKSUcuSMXJU9+ua6E6he7/1481zDqGYfXXa9S7EBBZcENFrpYU8f6xp0dZw2K67Tgq5ikicj5Z0juohVyeV0EJpgRtqWBkKPg5DcaCJFNqQYLRCWpYtK7lTv6PiL2jSP3Hd+LfXbZ39eiFX/UxGS/BEU5OWmSZq5el7L5EidI1S6mJbRk9CsMjVcVIqgZs6FHq2e64SxmQsRImCJV73XcYihIVmbJaMcFZOyu3slMLaoLV7/5Ge3p88tHNeAvPQ2PgHe+PGC9DCf8CEtpEwWgrQ5xY1NZFsaYFZ8wa/8pwjNSIeb9SCLhdE5yit59oyGsV2Ga6S1g5xa5bRHpphzEG3HSnDJNP3szuqWxPJ3YLk00KKXwnt/M+Pnpux3x+Y5+f3y85oMMoK0A8e5tChDQJ7BP+rOLJ+ua11gRSptxLpeSkdf4sgMUsIa7rWDlJYx2x8htEExt0SuJNLkPWiIOsZIfQuIa0/aldv/vHmad19Qk/rrUONk8RorfjH87/gf/Zf+Ewn2gAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+[hidden]{display:none!important}
+:root{
+  --brand:#5a2ee0;--brand2:#7b4dff;--brandInk:#fff;--side:#2a1a6e;
+  --bg:#f5f4fb;--card:#fff;--ink:#17142b;--mute:#6c6887;--line:#e6e3f3;--soft:#efeafe;
+  --ok:#1f9d55;--okBg:#dcf5e6;--warn:#c27c00;--warnBg:#fff1d1;--bad:#d93a3a;--badBg:#fde3e3;--info:#2f6fe4;--infoBg:#e2ecff;
+  --r:14px;--sh:0 1px 2px #1b12500d,0 6px 20px #1b125010;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color-scheme:light
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.15;font-weight:700}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:80px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #b9a3ff;outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.muted{color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grow{flex:1}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--brand)}
+.tag.ok{background:var(--okBg);color:var(--ok)}.tag.bad{background:var(--badBg);color:var(--bad)}.tag.warn{background:var(--warnBg);color:var(--warn)}.tag.info{background:var(--infoBg);color:var(--info)}.tag.grey{background:#eee;color:#555}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:12.5px;padding:8px 10px;background:#f8f7fd;white-space:nowrap}
+td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#120a3380}
+.dlg{padding:20px;display:grid;gap:12px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#kdAlert{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17142b;color:#fff;padding:12px 18px;border-radius:12px;z-index:9999;max-width:92vw;box-shadow:var(--sh)}
+.map{width:100%;height:100%;min-height:260px;border-radius:12px;background:#e8eef0;position:relative;z-index:0}
+.map .nomap{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:20px}
+.pinlbl{background:var(--brand);color:#fff;border-radius:8px;padding:2px 8px;font:600 12px Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;border:0}
+.bike{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ok);display:grid;place-items:center;font:700 11px Inter;color:#123;box-shadow:0 2px 6px #0004}
+.bike.off{border-color:#999}
+@media (max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn.ghost.p{background:var(--brand);color:#fff}
+
+</style>
+<style>
+html,body{background:#ece9f7}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.hdr{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.hdr h2{font-size:19px;flex:1}
+.back{border:0;background:none;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+.pad{padding:16px;display:grid;gap:14px}
+.hello{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font:800 18px Outfit,sans-serif;flex:none}
+.sw{position:relative;width:96px;height:38px;border-radius:99px;border:0;background:#d6d3e4;cursor:pointer;font-weight:700;color:#555;padding:0 12px 0 34px;text-align:left;font-size:14px}
+.sw::before{content:"";position:absolute;left:5px;top:5px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok);color:#fff;padding:0 34px 0 14px}.sw.on::before{left:63px}
+.sum{background:linear-gradient(135deg,#5a2ee0,#7b4dff);color:#fff;border-radius:16px;padding:16px}
+.sum .g{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:8px}
+.sum b{font:800 24px Outfit,sans-serif;display:block}
+.menu a,.menu button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer;font-size:15px;min-height:52px}
+.badge{background:var(--bad);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
+.cur{border:2px solid var(--brand);background:var(--soft)}
+nav.tab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tab button{border:0;background:none;padding:8px 0 10px;font-size:11.5px;color:var(--mute);display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:58px}
+nav.tab button.on{color:var(--brand);font-weight:700}
+nav.tab svg{width:22px;height:22px}
+.full{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;max-width:480px;margin:0 auto}
+.jobmap{height:42vh;min-height:240px}
+.jobmap .map{border-radius:0;height:100%}
+.place{display:flex;gap:12px;align-items:flex-start}
+.place .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:18px}
+.big{font:800 34px Outfit,sans-serif}
+.otpbox{display:flex;gap:10px;justify-content:center}
+.otpbox input{width:56px;height:62px;text-align:center;font:800 28px Outfit,sans-serif;border:2px solid var(--line);border-radius:12px;padding:0}
+.otpbox input:focus{border-color:var(--brand)}
+.timer{background:var(--bad);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
+.fees{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.fees b{text-align:right}
+.sig{width:100%;height:200px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none}
+.photo img{width:100%;border-radius:12px;margin-top:8px}
+.gauge{display:grid;place-items:center;position:relative}
+.gauge b{position:absolute;font:800 40px Outfit,sans-serif;top:58px}
+.list .it{border-bottom:1px solid var(--line);padding:12px 0}
+.list .it:last-child{border:0}
+.qr{display:grid;place-items:center;padding:10px}
+.qr img,.qr canvas{background:#fff;padding:8px;border-radius:10px}
+#gps{font-size:12px}
+.flash{animation:fl 1s infinite alternate}@keyframes fl{to{box-shadow:0 0 0 8px #5a2ee033}}
+</style>
+</head>
+<body>
+<div id="kdAlert" hidden></div>
+<div class="phone">
+  <section id="login" class="pad" hidden style="min-height:100vh;align-content:center">
+    <div style="text-align:center"><svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5a2ee0"/><path d="M9 26h4l3-8h7l3 5h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="27" r="3.4" fill="#fff"/><circle cx="29" cy="27" r="3.4" fill="#fff"/></svg><h2 style="font-size:26px;margin-top:8px">Koodai Driver</h2><p class="muted">Delivery partner app</p></div>
+    <form class="form card" id="lf">
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label>
+      <p class="muted" id="lMsg"></p>
+      <button class="btn p block" id="lBtn">Sign in</button>
+      <button type="button" class="btn ghost" id="lMode">First time? Create password</button>
+    </form>
+    <div id="demoPick"></div>
+  </section>
+  <div id="app" hidden><div id="screen"></div></div>
+</div>
+<nav class="tab" id="tabs" hidden></nav>
+<div id="full" class="full" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* Koodai Delivery — settings shared by the Admin and Driver apps.
+ *
+ * DEMO MODE: leave url / anonKey empty. Data stays in this browser only.
+ * LIVE: paste your Supabase Project URL and anon public key below
+ *       (Supabase → Project Settings → API). See README.md.
+ */
+window.KOODAI_CONFIG = {
+  brand: 'Koodai',
+  appName: 'Koodai Delivery',
+
+  supabase: {
+    url: 'https://nnbfsrptiqfqaifmvyfh.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5uYmZzcnB0aXFmcWFpZm12eWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTk5NTYsImV4cCI6MjExMTY5NTk1Nn0.U6uiU01h7Uk2InjiUNNNyhRNKzNfmEwla092O7vI7lc',
+    tablePrefix: 'dl_'   // delivery tables sit beside the Fresh Basket tables without touching them
+  },
+
+  offerSeconds: 20,          // how long a driver has to accept a new order
+  maxPriorityDrivers: 5,     // drivers per fence, in priority order
+  maxActivePerDriver: 3,     // a driver gets no new offer above this many open orders
+  fallbackNearestKm: 5,      // when no fence driver accepts, offer to nearest online driver within this distance (0 = off)
+  onTimeMinutes: 45,         // an order is "on time" if delivered within this many minutes of creation
+  locationEverySeconds: 15,  // how often the driver app sends its GPS position
+  upi: { id: '', name: 'Koodai' }, // UPI ID for collecting cash-on-delivery by QR, e.g. 'koodai@okaxis'
+  mapCenter: [13.105, 80.18] // Ambattur / Anna Nagar / Mogappair, Chennai
+};
+
+</script>
+<script>
+/* Pure business logic shared by both apps (no browser or database code here,
+ * so it can be unit-tested with Node: `node tests/logic.test.js`). */
+(function (root) {
+  const ACTIVE = ['accepted', 'arrived', 'picked'];
+  const OPEN = ['waiting', 'accepted', 'arrived', 'picked'];
+
+  function km(a, b) {
+    if (!a || !b || a.lat == null || b.lat == null) return Infinity;
+    const R = 6371, r = x => x * Math.PI / 180;
+    const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  // ray casting; poly = [[lat,lng],...]
+  function inPoly(pt, poly) {
+    if (!pt || pt.lat == null || !poly || poly.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [yi, xi] = poly[i], [yj, xj] = poly[j];
+      if (((yi > pt.lat) !== (yj > pt.lat)) && (pt.lng < (xj - xi) * (pt.lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function centroid(poly) {
+    if (!poly || !poly.length) return null;
+    const s = poly.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]);
+    return { lat: s[0] / poly.length, lng: s[1] / poly.length };
+  }
+  // Fence by PIN code first, then by map position.
+  function fenceFor(pin, pt, fences) {
+    const live = fences.filter(f => f.active !== false);
+    const p = String(pin || '').trim();
+    if (p) { const f = live.find(f => (f.pins || []).map(String).includes(p)); if (f) return f; }
+    return live.find(f => inPoly(pt, f.poly)) || null;
+  }
+  const minutes = ms => Math.max(1, Math.round(ms / 60000));
+  // ~25 km/h city speed with 1.3 road factor
+  const etaMin = (a, b) => { const d = km(a, b); return isFinite(d) ? Math.max(1, Math.round(d * 1.3 / 25 * 60)) : null; };
+
+  function isOnline(d, now) {
+    return !!d && d.online && d.disabled !== true && (!d.seenAt || now - d.seenAt < 15 * 60000);
+  }
+  function openLoad(orders, driverId) {
+    return orders.filter(o => o.driverId === driverId && ACTIVE.includes(o.status)).length;
+  }
+
+  /* Decide offers for waiting orders.
+   * Returns [{id, patch, push}] where push = entry to append to `tried`. */
+  function planDispatch(orders, drivers, fences, now, cfg) {
+    const out = [];
+    const D = {}; drivers.forEach(d => D[d.id] = d);
+    const F = {}; fences.forEach(f => F[f.id] = f);
+    const pending = new Set(orders.filter(o => o.status === 'waiting' && o.offerDriver && o.offerExpires > now).map(o => o.offerDriver));
+    const max = cfg.maxActivePerDriver || 3;
+    const waiting = orders.filter(o => o.status === 'waiting' && o.autoDispatch !== false).sort((a, b) => a.createdAt - b.createdAt);
+    for (const o of waiting) {
+      if (o.offerDriver && o.offerExpires > now) continue;
+      const tried = (o.tried || []).map(t => t.driverId);
+      let push = null;
+      if (o.offerDriver) { push = { driverId: o.offerDriver, result: 'expired', at: now }; tried.push(o.offerDriver); }
+      const ok = id => D[id] && isOnline(D[id], now) && !tried.includes(id) && !pending.has(id) && openLoad(orders, id) < max;
+      const fence = F[o.fenceId];
+      let pick = ((fence && fence.priority) || []).find(ok);
+      let via = 'priority';
+      if (!pick && cfg.fallbackNearestKm > 0) {
+        const near = drivers.filter(d => ok(d.id) && km(d, o.pickup) <= cfg.fallbackNearestKm).sort((a, b) => km(a, o.pickup) - km(b, o.pickup));
+        if (near[0]) { pick = near[0].id; via = 'nearest'; }
+      }
+      if (pick) {
+        pending.add(pick);
+        out.push({ id: o.id, patch: { offerDriver: pick, offerExpires: now + cfg.offerSeconds * 1000, offerVia: via, dispatchNote: '' }, push });
+      } else {
+        const note = tried.length ? 'No more drivers available — assign manually' : 'No driver online in this fence';
+        if (push || o.dispatchNote !== note) out.push({ id: o.id, patch: { offerDriver: '', offerExpires: 0, dispatchNote: note }, push });
+      }
+    }
+    return out;
+  }
+
+  function isToday(t, now) { if (!t) return false; const a = new Date(t), b = new Date(now); return a.toDateString() === b.toDateString(); }
+  function inRange(t, from, to) { return t && t >= from && t < to; }
+
+  // Driver scorecard from order history
+  function scorecard(orders, driverId, cfg) {
+    let offers = 0, accepted = 0, delivered = 0, onTime = 0, proof = 0, rSum = 0, rN = 0;
+    for (const o of orders) {
+      (o.tried || []).forEach(t => { if (t.driverId === driverId) offers++; });
+      if (o.driverId === driverId && o.acceptedAt) { offers++; accepted++; }
+      if (o.driverId === driverId && o.status === 'delivered') {
+        delivered++;
+        if (o.deliveredAt - o.createdAt <= cfg.onTimeMinutes * 60000) onTime++;
+        if (o.proof && (o.proof.otp || o.proof.photo || o.proof.signature)) proof++;
+        if (o.rating) { rSum += +o.rating; rN++; }
+      }
+    }
+    const pct = (a, b) => b ? Math.round(a / b * 100) : 100;
+    const acceptance = pct(accepted, offers), ontime = pct(onTime, delivered), proofPct = pct(proof, delivered);
+    const rating = rN ? +(rSum / rN).toFixed(1) : 5;
+    const score = Math.round(acceptance * .3 + ontime * .3 + proofPct * .2 + rating / 5 * 100 * .2);
+    return { offers, accepted, delivered, acceptance, ontime, proof: proofPct, rating, ratings: rN, score };
+  }
+
+  // Money a driver holds / is owed, for unsettled delivered orders
+  function settlement(orders, driverId) {
+    const mine = orders.filter(o => o.driverId === driverId && o.status === 'delivered' && !o.settled);
+    const earn = mine.reduce((a, o) => a + (+o.driverPay || 0), 0);
+    const cash = mine.reduce((a, o) => a + (o.collected && o.collected.mode === 'cash' ? +o.collected.amount || 0 : 0), 0);
+    return { orders: mine.map(o => o.id), count: mine.length, earnings: earn, cashHeld: cash, net: earn - cash };
+  }
+
+  const otp = () => String(1000 + Math.floor(Math.random() * 9000));
+  const api = { ACTIVE, OPEN, km, inPoly, centroid, fenceFor, etaMin, minutes, isOnline, openLoad, planDispatch, scorecard, settlement, isToday, inRange, otp };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KL = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Data layer: one API over Supabase (live) or localStorage (demo). */
+(function () {
+  const C = window.KOODAI_CONFIG || {};
+  const SB = C.supabase || {};
+  const live = !!(SB.url && SB.anonKey && window.supabase);
+  const listeners = {};
+  let sb = null;
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const toArr = m => Object.entries(m).map(([id, v]) => Object.assign({}, v, { id }));
+
+  /* ---------- demo backend ---------- */
+  const LS = 'koodai:';
+  const lsGet = col => { try { return JSON.parse(localStorage.getItem(LS + col) || '{}'); } catch (e) { return {}; } };
+  let bc = null; try { bc = new BroadcastChannel('koodai'); } catch (e) {}
+  function notify(col) { (listeners[col] || []).forEach(l => l.cb(filt(toArr(lsGet(col)), l.where))); }
+  function lsSet(col, m) {
+    try { localStorage.setItem(LS + col, JSON.stringify(m)); } catch (e) { alertBar('Storage full — photo proofs take space. Clear old demo data.'); }
+    notify(col); try { bc && bc.postMessage(col); } catch (e) {}
+  }
+  if (bc) bc.onmessage = e => notify(e.data);
+  addEventListener('storage', e => { if (e.key && e.key.startsWith(LS)) notify(e.key.slice(LS.length)); });
+  const filt = (rows, where) => !where ? rows : rows.filter(r => where.every(([f, op, v]) => op === '==' ? r[f] === v : op === 'in' ? v.includes(r[f]) : true));
+
+  function alertBar(t) { const b = document.getElementById('kdAlert'); if (b) { b.textContent = t; b.hidden = false; setTimeout(() => b.hidden = true, 6000); } else console.warn(t); }
+
+  /* ---------- live backend ---------- */
+  if (live) sb = window.supabase.createClient(SB.url, SB.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+  const COL = { driverId: 'driver_id', offerDriver: 'offer_driver', email: 'email', status: 'status' };
+  const fail = e => { if (e) throw new Error(e.message || String(e)); };
+  const T = col => (SB.tablePrefix == null ? 'dl_' : SB.tablePrefix) + col; // delivery tables live beside Fresh Basket tables
+  const row = r => Object.assign({}, r.data, { id: r.id });
+
+  const KD = {
+    mode: live ? 'live' : 'demo',
+    newId,
+    watch(col, cb, where) {
+      if (live) {
+        let alive = true, t = null;
+        const load = async () => {
+          let q = sb.from(T(col)).select('id,data').limit(5000);
+          (where || []).forEach(([f, op, v]) => { q = op === 'in' ? q.in(COL[f] || f, v) : q.eq(COL[f] || f, v); });
+          const { data, error } = await q;
+          if (error) { alertBar('Sync error: ' + error.message); return; }
+          if (alive) cb(data.map(row));
+        };
+        const ch = sb.channel(col + '-' + newId()).on('postgres_changes', { event: '*', schema: 'public', table: T(col) }, () => { clearTimeout(t); t = setTimeout(load, 250); }).subscribe();
+        load(); const iv = setInterval(load, 30000);
+        return () => { alive = false; clearInterval(iv); sb.removeChannel(ch); };
+      }
+      const l = { cb, where }; (listeners[col] = listeners[col] || []).push(l);
+      setTimeout(() => cb(filt(toArr(lsGet(col)), where)), 0);
+      return () => { listeners[col] = listeners[col].filter(x => x !== l); };
+    },
+    async get(col, id) {
+      if (live) { const { data, error } = await sb.from(T(col)).select('id,data').eq('id', id).maybeSingle(); fail(error); return data ? row(data) : null; }
+      const m = lsGet(col); return m[id] ? Object.assign({}, m[id], { id }) : null;
+    },
+    async set(col, id, obj) {
+      const clean = Object.assign({}, obj); delete clean.id;
+      if (live) { const { error } = await sb.from(T(col)).upsert({ id, data: clean, updated_at: new Date().toISOString() }); return fail(error); }
+      const m = lsGet(col); m[id] = clean; lsSet(col, m);
+    },
+    async add(col, obj) { const id = obj.id || newId(); await KD.set(col, id, obj); return id; },
+    async update(col, id, patch, push) {
+      if (live) { const { error } = await sb.rpc('dl_patch', { tbl: col, row_id: id, patch: patch || {}, push: push || null }); return fail(error); }
+      const m = lsGet(col); if (!m[id]) return;
+      Object.assign(m[id], patch);
+      if (push) Object.keys(push).forEach(k => { m[id][k] = (m[id][k] || []).concat([push[k]]); });
+      lsSet(col, m);
+    },
+    async remove(col, id) {
+      if (live) { const { error } = await sb.from(T(col)).delete().eq('id', id); return fail(error); }
+      const m = lsGet(col); delete m[id]; lsSet(col, m);
+    },
+    alert: alertBar,
+
+    /* ---------- sign in ---------- */
+    onAuth(cb) {
+      if (live) { let last; const fire = s => { const e = s && s.user ? (s.user.email || '').toLowerCase() : null; if (e !== last) { last = e; cb(e); } }; sb.auth.getSession().then(r => fire(r.data.session)); sb.auth.onAuthStateChange((ev, s) => fire(s)); return; }
+      const fire = () => cb(localStorage.getItem(LS + 'session:' + location.pathname) || null);
+      setTimeout(fire, 0); KD._authCb = fire;
+    },
+    async signIn(email, pw) {
+      email = email.trim().toLowerCase();
+      if (live) { const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw new Error(/invalid/i.test(error.message) ? 'Wrong email or password.' : /confirm/i.test(error.message) ? 'Please confirm your email first (check your inbox).' : error.message); return; }
+      localStorage.setItem(LS + 'session:' + location.pathname, email); KD._authCb && KD._authCb();
+    },
+    async signUp(email, pw) {
+      email = email.trim().toLowerCase();
+      if (live) { const { data, error } = await sb.auth.signUp({ email, password: pw }); if (error) throw new Error(/registered/i.test(error.message) ? 'Password already created — sign in instead.' : error.message); if (!data.session) throw new Error('Check your email and tap the confirm link, then sign in.'); return; }
+      return KD.signIn(email, pw);
+    },
+    async resetPassword(email) { if (live) { const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.href.split('#')[0] }); fail(error); } },
+    async signOut() {
+      if (live) { await sb.auth.signOut(); return; }
+      localStorage.removeItem(LS + 'session:' + location.pathname); KD._authCb && KD._authCb();
+    },
+    async isAdmin(email) {
+      if (!live) return true;
+      const { data, error } = await sb.rpc('dl_is_admin'); return !error && data === true;
+    },
+
+    /* ---------- demo data ---------- */
+    async seedDemo() {
+      const hex = (lat, lng, r) => Array.from({ length: 7 }, (_, i) => { const a = i / 7 * Math.PI * 2 + .3; return [+(lat + Math.sin(a) * r * (0.85 + (i % 2) * .2)).toFixed(5), +(lng + Math.cos(a) * r * 1.1).toFixed(5)]; });
+      const fences = [
+        { id: 'AMB001', name: 'Ambattur', color: '#22a55a', c: [13.1143, 80.1548], pins: ['600053', '600058', '600099'] },
+        { id: 'ANN002', name: 'Anna Nagar', color: '#a34ee6', c: [13.0878, 80.2100], pins: ['600040', '600102'] },
+        { id: 'MOG003', name: 'Mogappair', color: '#2f6fe4', c: [13.0837, 80.1750], pins: ['600037', '600050', '600101'] }
+      ];
+      const names = [['Ravi', 'Suresh', 'Mani', 'Kumar', 'Ajay'], ['Vijay', 'Prakash', 'Senthil', 'Dinesh', 'Bala'], ['Arun', 'Karthik', 'Murali', 'Gopi', 'Raja']];
+      let n = 1;
+      for (let i = 0; i < fences.length; i++) {
+        const f = fences[i], pr = [];
+        for (const nm of names[i]) {
+          const code = 'D' + String(n++).padStart(2, '0'), email = nm.toLowerCase() + '@demo.koodai';
+          pr.push(email);
+          await KD.set('drivers', email, { code, name: nm, phone: '98' + String(40000000 + n * 1234567).slice(0, 8), email, vehicle: 'Bike', online: nm !== 'Kumar', lat: f.c[0] + (Math.random() - .5) * .02, lng: f.c[1] + (Math.random() - .5) * .02, seenAt: Date.now(), createdAt: Date.now() });
+        }
+        await KD.set('fences', f.id, { name: f.name, code: f.id, color: f.color, poly: hex(f.c[0], f.c[1], 0.017), pins: f.pins, priority: pr, active: true, fee: 40, driverPay: 30, perKm: 8, minOrder: 199, createdAt: Date.now() });
+      }
+      const stores = [
+        { id: 'fresh-mart', name: 'Fresh Mart', address: 'No. 12, Anna Nagar', lat: 13.0868, lng: 80.2085, phone: '9840011223' },
+        { id: 'koodai-amb', name: 'Koodai Ambattur Store', address: 'MTH Road, Ambattur', lat: 13.1155, lng: 80.1530, phone: '9840055667' },
+        { id: 'daily-needs', name: 'Daily Needs', address: '2nd Main Rd, Mogappair', lat: 13.0841, lng: 80.1768, phone: '9840099887' }
+      ];
+      for (const s of stores) await KD.set('stores', s.id, s);
+      const cust = [['Karthik S.', '9876543210', 'No. 24, 3rd Street, Ambattur', '600053', 'AMB001', 'koodai-amb', 'cod', 380], ['Priya M.', '9876500001', '5, 4th Ave, Anna Nagar', '600040', 'ANN002', 'fresh-mart', 'prepaid', 520], ['Arjun R.', '9876500002', '18, Park Rd, Mogappair', '600037', 'MOG003', 'daily-needs', 'cod', 260]];
+      let k = 2485;
+      for (const [name, phone, address, pin, fenceId, storeId, payMode, amount] of cust) {
+        const f = fences.find(x => x.id === fenceId), s = stores.find(x => x.id === storeId);
+        await KD.set('orders', 'OD' + k++, { customer: { name, phone, address, pin, lat: f.c[0] + .004, lng: f.c[1] - .003 }, pickup: { storeId, name: s.name, address: s.address, lat: s.lat, lng: s.lng, phone: s.phone }, fenceId, items: 'Vegetables & fruits', amount, payMode, fee: 40, driverPay: 30, status: 'waiting', pickupOtp: KL.otp(), deliveryOtp: KL.otp(), tried: [], createdAt: Date.now() - (2490 - k) * 60000 });
+      }
+    },
+    async clearDemo() { ['orders', 'drivers', 'fences', 'stores', 'settlements'].forEach(c => localStorage.removeItem(LS + c)); ['orders', 'drivers', 'fences', 'stores', 'settlements'].forEach(notify); }
+  };
+  window.KD = KD;
+})();
+
+</script>
+<script>
+/* Small Leaflet wrapper used by both apps. Works without Leaflet (shows a note). */
+(function () {
+  const C = window.KOODAI_CONFIG || {};
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const stub = { fences() {}, drivers() {}, points() {}, route() {}, fit() {}, onClick() {}, size() {}, drawStart() {}, drawPoints() { return []; }, drawStop() {}, drawUndo() {}, center() {}, ok: false };
+
+  function create(el, opt) {
+    opt = opt || {};
+    if (!window.L) { el.innerHTML = '<div class="nomap">Map needs an internet connection<br>(Leaflet + OpenStreetMap)</div>'; return stub; }
+    const m = L.map(el, { zoomControl: opt.zoom !== false, attributionControl: true }).setView(opt.center || C.mapCenter || [13.08, 80.27], opt.z || 13);
+    let warned = false;
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).on('tileerror', () => {
+      if (warned) return; warned = true;
+      const n = document.createElement('div'); n.textContent = 'Street map hidden in this preview — zones, drivers and orders still show'; n.style.cssText = 'position:absolute;left:8px;top:8px;z-index:500;background:#fffd;padding:4px 8px;border-radius:8px;font:12px Inter,sans-serif;color:#555;pointer-events:none;max-width:80%'; el.appendChild(n);
+    }).addTo(m);
+    const g = { fences: L.layerGroup().addTo(m), drivers: L.layerGroup().addTo(m), points: L.layerGroup().addTo(m), route: L.layerGroup().addTo(m), draw: L.layerGroup().addTo(m) };
+    let clickCb = null, drawing = null;
+    m.on('click', e => {
+      if (drawing) { drawing.push([+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)]); paintDraw(); return; }
+      clickCb && clickCb({ lat: +e.latlng.lat.toFixed(5), lng: +e.latlng.lng.toFixed(5) });
+    });
+    function paintDraw() {
+      g.draw.clearLayers(); if (!drawing) return;
+      if (drawing.length > 1) L.polygon(drawing, { color: '#5a2ee0', dashArray: '6 4', weight: 2, fillOpacity: .15 }).addTo(g.draw);
+      drawing.forEach(p => L.circleMarker(p, { radius: 5, color: '#5a2ee0', fillColor: '#fff', fillOpacity: 1 }).addTo(g.draw));
+    }
+    const api = {
+      ok: true, map: m,
+      fences(list, labels, onPick) {
+        g.fences.clearLayers();
+        list.forEach(f => {
+          if (!f.poly || f.poly.length < 3) return;
+          const p = L.polygon(f.poly, { color: f.color || '#5a2ee0', weight: f.sel ? 4 : 2, fillOpacity: f.active === false ? .05 : .25 }).addTo(g.fences);
+          if (onPick) p.on('click', () => onPick(f.id));
+          const c = KL.centroid(f.poly), lbl = labels && labels[f.id];
+          L.marker([c.lat, c.lng], { interactive: false, icon: L.divIcon({ className: '', html: `<div class="pinlbl" style="background:${esc(f.color)};transform:translate(-50%,-50%);display:inline-block;text-align:center">${esc(f.name)}${lbl ? '<br><small>' + esc(lbl) + '</small>' : ''}</div>`, iconSize: [0, 0] }) }).addTo(g.fences);
+        });
+      },
+      drivers(list, now) {
+        g.drivers.clearLayers();
+        list.forEach(d => {
+          if (d.lat == null) return;
+          const on = KL.isOnline(d, now || Date.now());
+          L.marker([d.lat, d.lng], { title: d.name, icon: L.divIcon({ className: '', html: `<div class="bike ${on ? '' : 'off'}" style="transform:translate(-50%,-50%)">${esc((d.code || d.name || '?').slice(0, 3))}</div>`, iconSize: [0, 0] }) }).bindTooltip(esc(d.name) + (on ? ' · online' : ' · offline')).addTo(g.drivers);
+        });
+      },
+      points(list) {
+        g.points.clearLayers();
+        list.forEach(p => {
+          if (p.lat == null) return;
+          L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: `<svg width="26" height="34" viewBox="0 0 26 34" style="transform:translate(-50%,-100%)"><path d="M13 33C13 33 2 20 2 12a11 11 0 1 1 22 0c0 8-11 21-11 21z" fill="${esc(p.color || '#e5402b')}" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12" r="4" fill="#fff"/></svg>`, iconSize: [0, 0] }) }).bindTooltip(esc(p.label || '')).addTo(g.points);
+        });
+      },
+      route(a, b) { g.route.clearLayers(); if (a && b && a.lat != null && b.lat != null) L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color: '#5a2ee0', weight: 5, opacity: .8, dashArray: '1 10', lineCap: 'round' }).addTo(g.route); },
+      fit(pts, pad) { const v = pts.filter(p => p && p.lat != null).map(p => [p.lat, p.lng]); if (v.length === 1) m.setView(v[0], 15); else if (v.length) m.fitBounds(v, { padding: [pad || 30, pad || 30] }); },
+      center(p, z) { if (p && p.lat != null) m.setView([p.lat, p.lng], z || m.getZoom()); },
+      onClick(cb) { clickCb = cb; },
+      size() { setTimeout(() => m.invalidateSize(), 60); },
+      drawStart(existing) { drawing = (existing || []).slice(); el.style.cursor = 'crosshair'; paintDraw(); },
+      drawUndo() { if (drawing) { drawing.pop(); paintDraw(); } },
+      drawPoints() { return drawing ? drawing.slice() : []; },
+      drawStop() { drawing = null; el.style.cursor = ''; paintDraw(); }
+    };
+    return api;
+  }
+  window.KM = { create, esc };
+})();
+
+</script>
+<script>
+/* Koodai Delivery — Driver app */
+(function () {
+  const $ = s => document.querySelector(s), esc = KM.esc, C = KOODAI_CONFIG;
+  const now = () => Date.now();
+  const rs = n => '₹' + Math.round(+n || 0).toLocaleString('en-IN');
+  const tm = t => t ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+  const ic = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const TABS = [['home', 'Home', ic('<path d="M3 11 12 3l9 8v10H3z"/><path d="M9 21v-7h6v7"/>')], ['orders', 'Orders', ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')], ['earn', 'Earnings', ic('<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M13 11c0 3-2 4-4 4l5 4"/>')], ['score', 'Score', ic('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>')], ['me', 'Profile', ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>')]];
+
+  let me = null, D = null, O = {}, oA = {}, oB = {}, setl = [], tab = 'home', jobId = null, step = null, fullKey = '', unsub = [], lastOffer = '';
+
+  /* ---------------- sign in ---------------- */
+  let signUpMode = false;
+  $('#lMode').onclick = () => { signUpMode = !signUpMode; $('#lBtn').textContent = signUpMode ? 'Create password & sign in' : 'Sign in'; $('#lMode').textContent = signUpMode ? 'I already have a password' : 'First time? Create password'; };
+  $('#lf').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; $('#lMsg').textContent = 'Please wait…'; unlockAudio();
+    try { await (signUpMode ? KD.signUp(f.email.value, f.pw.value) : KD.signIn(f.email.value, f.pw.value)); }
+    catch (err) { $('#lMsg').textContent = (err.code === 'auth/invalid-credential' ? 'Wrong email or password.' : err.code === 'auth/email-already-in-use' ? 'Password already created — sign in instead.' : err.message) || 'Sign in failed'; }
+  };
+  KD.onAuth(async email => {
+    unsub.forEach(u => u && u()); unsub = []; stopGps();
+    if (!email) { me = null; D = null; $('#app').hidden = true; $('#tabs').hidden = true; $('#full').hidden = true; $('#login').hidden = false; demoPicker(); return; }
+    me = email;
+    const d = await KD.get('drivers', email);
+    if (!d) { $('#lMsg').textContent = email + ' is not registered as a driver. Ask your admin to add this email.'; KD.signOut(); return; }
+    $('#login').hidden = true; $('#app').hidden = false; $('#tabs').hidden = false;
+    unsub.push(KD.watch('drivers', rows => { D = rows[0] || D; if (D && D.online && !gpsId) startGps(); render(); }, [['email', '==', me]]));
+    const merge = () => { O = Object.assign({}, oA, oB); render(); };
+    unsub.push(KD.watch('orders', rows => { oA = {}; rows.forEach(r => oA[r.id] = r); merge(); }, [['driverId', '==', me]]));
+    unsub.push(KD.watch('orders', rows => { oB = {}; rows.forEach(r => oB[r.id] = r); merge(); }, [['offerDriver', '==', me]]));
+    unsub.push(KD.watch('settlements', rows => { setl = rows; render(); }, [['driverId', '==', me]]));
+  });
+  let pickUnsub = null;
+  function demoPicker() {
+    if (KD.mode !== 'demo' || pickUnsub) return;
+    $('#lMsg').textContent = 'Demo mode: any password works.';
+    pickUnsub = KD.watch('drivers', ds => {
+      if (me) return;
+      $('#demoPick').innerHTML = ds.length ? `<div class="card"><b>Demo drivers</b><p class="muted">Tap to sign in as:</p><div class="row">${ds.sort((a, b) => String(a.code).localeCompare(b.code)).map(d => `<button class="btn sm" data-em="${esc(d.email)}">${esc(d.code)} ${esc(d.name)}</button>`).join('')}</div></div>` : '<p class="muted" style="text-align:center">No drivers yet — open the Admin app, Settings → Load sample data.</p>';
+    });
+    $('#demoPick').onclick = e => { const b = e.target.closest('[data-em]'); if (b) { unlockAudio(); KD.signIn(b.dataset.em, 'demo'); } };
+  }
+
+  /* ---------------- GPS ---------------- */
+  let gpsId = null, lastSent = 0, lastPos = null, gpsState = 'off', beat = null;
+  function startGps() {
+    if (gpsId != null || !navigator.geolocation) { if (!navigator.geolocation) gpsState = 'unsupported'; return; }
+    gpsState = 'waiting';
+    gpsId = navigator.geolocation.watchPosition(p => {
+      gpsState = 'on'; const pos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) };
+      const moved = !lastPos || KL.km(lastPos, pos) > 0.05;
+      if (now() - lastSent > C.locationEverySeconds * 1000 && moved || now() - lastSent > 60000) { lastSent = now(); lastPos = pos; KD.update('drivers', me, { lat: pos.lat, lng: pos.lng, acc: Math.round(p.coords.accuracy), seenAt: now() }); }
+      paintGps();
+    }, err => { gpsState = err.code === 1 ? 'blocked' : 'error'; paintGps(); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+    beat = setInterval(() => { if (D && D.online) KD.update('drivers', me, { seenAt: now() }); }, 120000);
+  }
+  function stopGps() { if (gpsId != null && navigator.geolocation) navigator.geolocation.clearWatch(gpsId); gpsId = null; clearInterval(beat); gpsState = 'off'; }
+  function paintGps() { const g = $('#gps'); if (g) g.innerHTML = gpsLabel(); }
+  const gpsLabel = () => ({ on: '<span style="color:var(--ok)">● GPS on</span>', waiting: '<span class="muted">● Finding GPS…</span>', blocked: '<span style="color:var(--bad)">● Location blocked — allow it in phone settings</span>', error: '<span style="color:var(--warn)">● GPS weak</span>', unsupported: '<span class="muted">● No GPS on this device</span>', off: '<span class="muted">● GPS off</span>' }[gpsState]);
+  const myPos = () => D && D.lat != null ? { lat: D.lat, lng: D.lng } : null;
+
+  /* ---------------- alerts ---------------- */
+  let actx = null;
+  function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
+  function ring() {
+    try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+    try { if (actx) { [0, .35, .7].forEach(t => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(.25, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + t + .3); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .3); }); } } catch (e) {}
+    try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('New delivery offer', { body: 'Open Koodai Driver to accept', tag: 'offer' }); } catch (e) {}
+  }
+
+  /* ---------------- data helpers ---------------- */
+  const list = () => Object.values(O);
+  const offer = () => list().find(o => o.status === 'waiting' && o.offerDriver === me && o.offerExpires > now());
+  const active = () => list().filter(o => o.driverId === me && KL.ACTIVE.includes(o.status)).sort((a, b) => a.acceptedAt - b.acceptedAt);
+  const mineAll = () => list().filter(o => o.driverId === me);
+  const todayDone = () => mineAll().filter(o => o.status === 'delivered' && KL.isToday(o.deliveredAt, now()));
+
+  /* ---------------- render ---------------- */
+  function render() {
+    if (!me || !D) return;
+    $('#tabs').innerHTML = TABS.map(([k, l, i]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${i}${l}</button>`).join('');
+    renderFull();
+    const a = document.activeElement; if (a && $('#screen').contains(a) && a.matches('input,select,textarea')) return;
+    $('#screen').innerHTML = ({ home: Home, orders: Orders, earn: Earn, score: Score, me: Profile })[tab]();
+  }
+  $('#tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; render(); scrollTo(0, 0); } };
+
+  function Home() {
+    const done = todayDone(), act = active(), off = offer();
+    return `<div class="hdr"><div class="hello grow"><div class="av">${esc((D.name || '?')[0])}</div><div><h2>Hi, ${esc(D.name)}</h2><div id="gps">${gpsLabel()}</div></div></div><button class="sw ${D.online ? 'on' : ''}" id="onl" aria-pressed="${!!D.online}">${D.online ? 'Online' : 'Offline'}</button></div>
+    <div class="pad">
+      <div class="sum"><b style="font:700 16px Outfit,sans-serif;display:inline">Today's summary</b><div class="g"><div><b>${mineAll().filter(o => KL.isToday(o.acceptedAt, now())).length}</b>Assigned</div><div><b>${done.length}</b>Completed</div><div><b>${rs(done.reduce((s, o) => s + (+o.driverPay || 0), 0))}</b>Earnings</div></div></div>
+      ${!D.online ? '<div class="card" style="text-align:center"><b>You are offline</b><p class="muted">Go online to receive delivery offers.</p></div>' : ''}
+      ${D.disabled ? '<div class="card" style="color:var(--bad)">Your account is paused by the admin.</div>' : ''}
+      ${act.map(o => `<button class="card cur" data-job="${esc(o.id)}" style="text-align:left;cursor:pointer;width:100%"><div class="row between"><b>Current delivery · ${esc(o.id)}</b><span class="tag info">${esc(stepName(o))}</span></div><div class="muted" style="margin-top:4px">${o.status === 'picked' ? 'To ' + esc(o.customer.name) + ' · ' + esc(o.customer.address) : 'Pick up at ' + esc(o.pickup.name) + ' · ' + esc(o.pickup.address)}</div><div style="margin-top:8px;font-weight:700;color:var(--brand)">Continue →</div></button>`).join('')}
+      <div class="menu">
+        <button data-go="${off ? 'offer' : 'orders'}">New orders ${off ? '<span class="badge">1</span>' : '<span class="muted">none</span>'}</button>
+        <button data-go="orders">My deliveries <span class="muted">${mineAll().length}</span></button>
+        <button data-go="earn">Earnings &amp; payments <span class="muted">›</span></button>
+        <button data-go="score">My scorecard <span class="tag ok">${myScore().score}</span></button>
+      </div>
+    </div>`;
+  }
+  const stepName = o => ({ accepted: 'Go to pickup', arrived: 'Confirm pickup', picked: 'Deliver' }[o.status] || o.status);
+
+  function Orders() {
+    const all = mineAll().sort((a, b) => (b.acceptedAt || 0) - (a.acceptedAt || 0)).slice(0, 80);
+    const st = { accepted: ['Going to pickup', 'info'], arrived: ['At pickup', 'info'], picked: ['In transit', ''], delivered: ['Delivered', 'ok'], failed: ['Failed', 'bad'], cancelled: ['Cancelled', 'grey'] };
+    return `<div class="hdr"><h2>My deliveries</h2></div><div class="pad"><div class="card list">${all.length ? all.map(o => `<div class="it" ${KL.ACTIVE.includes(o.status) ? `data-job="${esc(o.id)}" style="cursor:pointer"` : ''}><div class="row between"><b>${esc(o.id)} · ${esc(o.customer.name)}</b><span class="tag ${(st[o.status] || ['', 'grey'])[1]}">${esc((st[o.status] || [o.status])[0])}</span></div><div class="muted">${esc(o.pickup.name)} → ${esc(o.customer.address)}</div><div class="row between muted"><span>${new Date(o.acceptedAt || o.createdAt).toLocaleDateString([], { day: 'numeric', month: 'short' })} ${tm(o.deliveredAt || o.acceptedAt)}</span><b style="color:var(--ink)">${o.status === 'delivered' ? '+' + rs(o.driverPay) : ''}</b></div></div>`).join('') : '<div class="empty">No deliveries yet.</div>'}</div></div>`;
+  }
+
+  function Earn() {
+    const d = mineAll().filter(o => o.status === 'delivered'), t0 = new Date(); t0.setHours(0, 0, 0, 0); const w0 = t0.getTime() - ((t0.getDay() + 6) % 7) * 86400000;
+    const sum = os => os.reduce((a, o) => a + (+o.driverPay || 0), 0);
+    const s = KL.settlement(mineAll(), me);
+    return `<div class="hdr"><h2>Earnings &amp; payments</h2></div><div class="pad">
+      <div class="sum"><div class="g"><div><b>${rs(sum(d.filter(o => o.deliveredAt >= t0.getTime())))}</b>Today</div><div><b>${rs(sum(d.filter(o => o.deliveredAt >= w0)))}</b>This week</div><div><b>${d.length}</b>All deliveries</div></div></div>
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Pending settlement</h3><div class="fees"><span>Earnings (${s.count} orders)</span><b>${rs(s.earnings)}</b><span>Cash you collected</span><b>− ${rs(s.cashHeld)}</b><span style="font-weight:700">${s.net >= 0 ? 'Koodai pays you' : 'You hand over'}</span><b style="font-size:18px;color:${s.net >= 0 ? 'var(--ok)' : 'var(--bad)'}">${rs(Math.abs(s.net))}</b></div></div>
+      <div class="card list"><h3 style="font-size:17px">Payment history</h3>${setl.length ? setl.slice().sort((a, b) => b.at - a.at).map(x => `<div class="it row between"><span>${new Date(x.at).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}<div class="muted">${x.count} orders${x.note ? ' · ' + esc(x.note) : ''}</div></span><b>${x.net >= 0 ? 'Paid ' + rs(x.net) : 'Handed ' + rs(-x.net)}</b></div>`).join('') : '<div class="empty">No settlements yet.</div>'}</div></div>`;
+  }
+
+  // Local history plus acceptance rate from the admin (drivers can't see offers they rejected)
+  function myScore() {
+    const sc = KL.scorecard(list(), me, C);
+    if (D.stats && D.stats.acceptance != null) { sc.acceptance = Math.min(sc.acceptance, D.stats.acceptance); sc.score = Math.round(sc.acceptance * .3 + sc.ontime * .3 + sc.proof * .2 + sc.rating / 5 * 100 * .2); }
+    return sc;
+  }
+  function Score() {
+    const sc = myScore(), a = Math.PI * (1 - sc.score / 100);
+    const x = 100 + 80 * Math.cos(a), y = 100 - 80 * Math.sin(a);
+    return `<div class="hdr"><h2>My scorecard</h2></div><div class="pad"><div class="card"><div class="gauge"><svg width="220" height="130" viewBox="0 0 200 115"><path d="M20 100A80 80 0 0 1 180 100" stroke="#e6e3f3" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M20 100A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" stroke="var(--ok)" stroke-width="16" fill="none" stroke-linecap="round"/></svg><b>${sc.score}<small style="font-size:16px;color:var(--mute)">/100</small></b></div><p class="muted" style="text-align:center;margin:0">Driver score</p></div>
+      <div class="card list">${[['Acceptance rate', sc.acceptance + '%'], ['On-time delivery (' + C.onTimeMinutes + ' min)', sc.ontime + '%'], ['Proof of delivery', sc.proof + '%'], ['Customer rating', sc.rating + ' ★' + (sc.ratings ? '' : ' (no ratings yet)')], ['Deliveries completed', sc.delivered]].map(([l, v]) => `<div class="it row between"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+      <p class="muted">Accept more offers, deliver on time and always take proof to raise your score. Higher scores keep your priority in your fence.</p></div>`;
+  }
+
+  function Profile() {
+    return `<div class="hdr"><h2>Profile</h2></div><div class="pad"><div class="card"><div class="hello"><div class="av">${esc((D.name || '?')[0])}</div><div><h3>${esc(D.name)}</h3><div class="muted">${esc(D.code || '')} · ${esc(D.vehicle || '')}</div></div></div>
+      <div class="list" style="margin-top:10px">${[['Mobile', D.phone], ['Email', D.email], ['Location', gpsState], ['App mode', KD.mode === 'live' ? 'Live' : 'Demo']].map(([l, v]) => `<div class="it row between"><span class="muted">${l}</span><b>${esc(v || '')}</b></div>`).join('')}</div></div>
+      ${'Notification' in window && Notification.permission !== 'granted' ? '<button class="btn block" id="notif">Allow offer notifications</button>' : ''}
+      <button class="btn bad block" id="out">Sign out</button></div>`;
+  }
+
+  $('#screen').addEventListener('click', async e => {
+    const j = e.target.closest('[data-job]'); if (j) { jobId = j.dataset.job; step = null; renderFull(); return; }
+    const g = e.target.closest('[data-go]'); if (g) { if (g.dataset.go === 'offer') renderFull(); else { tab = g.dataset.go; render(); } return; }
+    if (e.target.closest('#onl')) { unlockAudio(); const on = !D.online; if (on) startGps(); else stopGps(); await KD.update('drivers', me, { online: on, seenAt: now() }); return; }
+    if (e.target.closest('#out')) { if (D.online) await KD.update('drivers', me, { online: false }); KD.signOut(); return; }
+    if (e.target.closest('#notif')) { try { await Notification.requestPermission(); } catch (err) {} render(); }
+  });
+
+  /* ---------------- full-screen flows ---------------- */
+  let offerTimer = null, jm = null;
+  function renderFull() {
+    const off = offer(), full = $('#full');
+    if (off) {
+      const key = 'offer:' + off.id;
+      if (fullKey !== key) {
+        fullKey = key; if (lastOffer !== off.id) { lastOffer = off.id; ring(); }
+        const dp = KL.km(myPos(), off.pickup), dd = KL.km(off.pickup, off.customer), tot = (isFinite(dp) ? dp : 0) + (isFinite(dd) ? dd : 0);
+        full.innerHTML = `<div class="hdr"><h2>New delivery offer</h2><span class="timer" id="cd"></span></div><div class="pad">
+          <div class="card"><b style="font-size:17px">Order #${esc(off.id)}</b></div>
+          <div class="card"><div class="place"><div class="ic" style="background:#fff1d1">🏪</div><div><div class="muted">Pickup from</div><b>${esc(off.pickup.name)}</b><div class="muted">${esc(off.pickup.address)}</div></div></div>
+          <hr style="border:0;border-top:1px dashed var(--line);margin:12px 0"><div class="place"><div class="ic" style="background:#fde3e3">📍</div><div><div class="muted">Deliver to</div><b>${esc(off.customer.name)}</b><div class="muted">${esc(off.customer.address)}</div></div></div>
+          <div class="row" style="margin-top:12px;gap:18px"><span>↔ <b>${tot ? tot.toFixed(1) + ' km' : '–'}</b></span><span>⏱ <b>${tot ? Math.max(5, Math.round(tot * 1.3 / 25 * 60) + 5) + ' min' : '–'}</b></span><span>${off.payMode === 'prepaid' ? 'Prepaid' : 'Collect ' + rs(off.amount)}</span></div></div>
+          <div class="card fees"><span>Delivery fee</span><b>${rs(off.fee)}</b><span style="font-weight:700">Your earning</span><b style="font-size:20px;color:var(--ok)">${rs(off.driverPay)}</b></div>
+          <button class="btn ok block flash" id="acc" style="min-height:56px;font-size:18px">Accept</button><button class="btn bad block" id="rej">Reject</button></div>`;
+        full.hidden = false; scrollTo(0, 0);
+        $('#acc').onclick = async () => { const o = O[off.id]; if (!o || o.offerDriver !== me || o.offerExpires < now()) { KD.alert('Offer expired'); return; } $('#acc').disabled = true; await KD.update('orders', off.id, { status: 'accepted', driverId: me, acceptedAt: now(), offerDriver: '', offerExpires: 0 }); jobId = off.id; step = null; fullKey = ''; renderFull(); };
+        $('#rej').onclick = async () => { $('#rej').disabled = true; await KD.update('orders', off.id, { offerDriver: '', offerExpires: 0 }, { tried: { driverId: me, result: 'rejected', at: now() } }); fullKey = ''; renderFull(); };
+        clearInterval(offerTimer); const paint = () => { const s = Math.max(0, Math.ceil((off.offerExpires - now()) / 1000)); const c = $('#cd'); if (c) c.textContent = '00:' + String(s).padStart(2, '0'); if (s <= 0) { clearInterval(offerTimer); fullKey = ''; renderFull(); } }; paint(); offerTimer = setInterval(paint, 500);
+      }
+      return;
+    }
+    clearInterval(offerTimer);
+    const o = jobId && O[jobId];
+    if (!o || !(KL.ACTIVE.includes(o.status) || step === 'done')) { if (fullKey) { fullKey = ''; full.hidden = true; full.innerHTML = ''; jm = null; render(); } jobId = step === 'done' ? jobId : null; return; }
+    const key = 'job:' + o.id + ':' + o.status + ':' + (step || '');
+    if (fullKey === key) { updateJob(o); return; }
+    fullKey = key; full.hidden = false; scrollTo(0, 0);
+    if (step === 'done') return doneScreen(o);
+    if (o.status === 'accepted') return goScreen(o, 'pickup');
+    if (o.status === 'arrived') return pickupScreen(o);
+    if (o.status === 'picked' && step === 'proof') return proofScreen(o);
+    if (o.status === 'picked' && step === 'fail') return failScreen(o);
+    if (o.status === 'picked') return goScreen(o, 'drop');
+  }
+  const closeJob = () => { jobId = null; step = null; fullKey = ''; $('#full').hidden = true; $('#full').innerHTML = ''; jm = null; render(); };
+  const navUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=two-wheeler`;
+  const hdr = t => `<div class="hdr"><button class="back" id="bk" aria-label="Back">←</button><h2>${esc(t)}</h2></div>`;
+
+  function goScreen(o, which) {
+    const P = which === 'pickup' ? o.pickup : o.customer;
+    $('#full').innerHTML = hdr(which === 'pickup' ? 'Go to pickup' : 'Deliver order') + `<div class="jobmap"><div class="map" id="jmap"></div></div><div class="pad">
+      <div class="card"><div class="place"><div class="ic" style="background:${which === 'pickup' ? '#fff1d1' : '#fde3e3'}">${which === 'pickup' ? '🏪' : '📍'}</div><div class="grow"><div class="muted">${which === 'pickup' ? 'Pickup from' : 'Deliver to'}</div><b>${esc(which === 'pickup' ? P.name : o.customer.name)}</b><div class="muted">${esc(P.address)}${which === 'drop' && o.customer.pin ? ' · ' + esc(o.customer.pin) : ''}</div></div></div>
+      <div class="row" style="margin-top:10px" id="jeta"></div>${which === 'drop' ? `<div class="muted" style="margin-top:6px">${esc(o.items || '')} · ${o.payMode === 'prepaid' ? 'Prepaid' : '<b style="color:var(--bad)">Collect ' + rs(o.amount) + '</b>'}</div>` : ''}</div>
+      ${P.lat != null ? `<a class="btn p block" href="${esc(navUrl(P))}" target="_blank" rel="noopener" style="min-height:52px">➤ Navigate</a>` : '<p class="muted">No map location — use the address.</p>'}
+      <div class="row"><a class="btn grow" href="tel:${esc(which === 'pickup' ? P.phone || '' : o.customer.phone)}">📞 Call ${which === 'pickup' ? 'store' : 'customer'}</a></div>
+      <button class="btn ok block" id="next" style="min-height:52px">${which === 'pickup' ? 'Arrived at pickup' : 'Reached customer — complete delivery'}</button>
+      ${which === 'drop' ? '<button class="btn bad block" id="fail">Can\'t deliver</button>' : ''}</div>`;
+    $('#bk').onclick = closeJob;
+    jm = KM.create($('#jmap'), { z: 14 }); jm.size();
+    updateJob(o, true);
+    $('#next').onclick = async () => { if (which === 'pickup') await KD.update('orders', o.id, { status: 'arrived', arrivedAt: now() }); else { step = 'proof'; fullKey = ''; renderFull(); } };
+    const fl = $('#fail'); if (fl) fl.onclick = () => { step = 'fail'; fullKey = ''; renderFull(); };
+  }
+  function updateJob(o, first) {
+    const P = ['accepted', 'arrived'].includes(o.status) ? o.pickup : o.customer, me2 = myPos();
+    const e = $('#jeta'); if (e) { const d = KL.km(me2, P); e.innerHTML = isFinite(d) ? `<span>📍 <b>${d.toFixed(1)} km</b></span><span>⏱ <b>${KL.etaMin(me2, P)} min</b></span>` : '<span class="muted">Waiting for your GPS position…</span>'; }
+    if (jm && jm.ok && $('#jmap')) { jm.points([Object.assign({ color: P === o.pickup ? '#5a2ee0' : '#e5402b', label: P.name || o.customer.name }, P)]); jm.drivers(D ? [D] : [], now()); jm.route(me2, P); if (first) jm.fit([me2, P], 50); }
+  }
+
+  function pickupScreen(o) {
+    $('#full').innerHTML = hdr('Confirm pickup') + `<div class="pad" style="text-align:center">
+      <div style="font-size:64px">📦</div><h3>Pick up the order from<br>${esc(o.pickup.name)}</h3><p class="muted">${esc(o.items || '')}</p>
+      <div class="card"><p style="margin-top:0"><b>Enter pickup OTP</b><br><span class="muted">Ask the store for the 4-digit code</span></p><div class="otpbox" id="ob">${[0, 1, 2, 3].map(i => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}">`).join('')}</div><p id="oMsg" class="muted"></p></div>
+      <button class="btn p block" id="cp" style="min-height:52px">Confirm pickup</button></div>`;
+    $('#bk').onclick = closeJob; otpWire($('#ob'));
+    $('#cp').onclick = async () => { const v = otpVal($('#ob')); if (v !== String(o.pickupOtp)) { $('#oMsg').innerHTML = '<span style="color:var(--bad)">Wrong OTP. Check with the store.</span>'; return; } $('#cp').disabled = true; await KD.update('orders', o.id, { status: 'picked', pickedAt: now() }); };
+  }
+  function otpWire(box) {
+    const ins = [...box.querySelectorAll('input')];
+    ins.forEach((inp, i) => {
+      inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(-1); if (inp.value && ins[i + 1]) ins[i + 1].focus(); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && ins[i - 1]) ins[i - 1].focus(); });
+      inp.addEventListener('paste', e => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, ''); if (t.length >= 4) { e.preventDefault(); ins.forEach((x, k) => x.value = t[k] || ''); } });
+    });
+    setTimeout(() => ins[0].focus(), 100);
+  }
+  const otpVal = box => [...box.querySelectorAll('input')].map(i => i.value).join('');
+
+  function proofScreen(o) {
+    const cod = o.payMode !== 'prepaid';
+    $('#full').innerHTML = hdr('Delivery proof') + `<div class="pad">
+      <div class="tabs" style="display:flex;background:#f1eff9;border-radius:10px;padding:4px">${[['otp', 'OTP'], ['photo', 'Photo'], ['sig', 'Signature']].map(([k, l], i) => `<button data-pt="${k}" class="btn ghost grow ${i ? '' : 'p'}" style="min-height:40px">${l}</button>`).join('')}</div>
+      <div data-pp="otp" class="card" style="text-align:center"><b>Enter customer OTP</b><p class="muted" style="margin-top:2px">The customer received it on WhatsApp / SMS</p><div class="otpbox" id="ob">${[0, 1, 2, 3].map(i => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}">`).join('')}</div><p id="oMsg" class="muted"></p></div>
+      <div data-pp="photo" class="card photo" hidden><b>Photo of the delivered package</b><input type="file" accept="image/*" capture="environment" id="ph" style="margin-top:8px"><div id="phv"></div></div>
+      <div data-pp="sig" class="card" hidden><div class="row between"><b>Customer signature</b><button class="btn sm" id="sclr">Clear</button></div><canvas class="sig" id="sig" width="600" height="240" style="margin-top:8px"></canvas></div>
+      <label class="muted">Remarks (optional)<input id="rem" placeholder="Delivered successfully"></label>
+      ${cod ? `<div class="card"><b>Collect payment</b><div class="two" style="margin-top:8px"><label class="muted">Amount ₹<input id="camt" type="number" value="${esc(o.amount)}"></label><label class="muted">Mode<select id="cmode"><option value="cash" ${o.payMode === 'cod' ? 'selected' : ''}>Cash</option><option value="upi" ${o.payMode === 'upi' ? 'selected' : ''}>UPI</option></select></label></div><div class="qr" id="qr"></div><p class="muted" id="qrn" style="text-align:center;margin:0"></p></div>` : ''}
+      <p id="pErr" style="color:var(--bad);margin:0"></p>
+      <button class="btn p block" id="done" style="min-height:52px">Complete delivery</button></div>`;
+    $('#bk').onclick = () => { step = null; fullKey = ''; renderFull(); };
+    otpWire($('#ob'));
+    $('#full').querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { $('#full').querySelectorAll('[data-pt]').forEach(x => x.classList.toggle('p', x === b)); $('#full').querySelectorAll('[data-pp]').forEach(p => p.hidden = p.dataset.pp !== b.dataset.pt); });
+    let photo = '';
+    $('#ph').onchange = async e => { const f = e.target.files[0]; if (!f) return; photo = await shrink(f, 720, .6).catch(() => ''); $('#phv').innerHTML = photo ? `<img src="${photo}" alt="Delivery photo">` : '<p class="muted">Could not read that photo.</p>'; };
+    const cv = $('#sig'), cx = cv.getContext('2d'); let drawn = false, dn = false;
+    cx.lineWidth = 3; cx.lineCap = 'round'; cx.strokeStyle = '#17142b';
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.onpointerdown = e => { dn = true; cv.setPointerCapture(e.pointerId); cx.beginPath(); cx.moveTo(...pt(e)); };
+    cv.onpointermove = e => { if (!dn) return; cx.lineTo(...pt(e)); cx.stroke(); drawn = true; };
+    cv.onpointerup = () => dn = false;
+    $('#sclr').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); drawn = false; };
+    const qr = () => { const box = $('#qr'); if (!box) return; box.innerHTML = ''; $('#qrn').textContent = ''; if ($('#cmode').value !== 'upi') return; if (!C.upi || !C.upi.id) { $('#qrn').textContent = 'Ask the admin to set the UPI ID in config.js to show a QR.'; return; } const link = `upi://pay?pa=${encodeURIComponent(C.upi.id)}&pn=${encodeURIComponent(C.upi.name || C.brand)}&am=${encodeURIComponent($('#camt').value)}&cu=INR&tn=${encodeURIComponent(o.id)}`; if (window.QRCode) new QRCode(box, { text: link, width: 190, height: 190 }); $('#qrn').textContent = 'Customer scans with GPay / PhonePe / Paytm · ' + C.upi.id; };
+    if (cod) { $('#cmode').onchange = qr; $('#camt').oninput = qr; qr(); }
+    $('#done').onclick = async () => {
+      const otpOk = otpVal($('#ob')) === String(o.deliveryOtp);
+      if (otpVal($('#ob')).length === 4 && !otpOk) { $('#pErr').textContent = 'OTP does not match.'; return; }
+      if (!otpOk && !photo && !drawn) { $('#pErr').textContent = 'Enter the customer OTP, or add a photo or signature.'; return; }
+      $('#done').disabled = true;
+      const proof = { otp: otpOk, photo: photo || '', signature: drawn ? cv.toDataURL('image/png') : '', remarks: $('#rem').value.trim(), at: now(), lat: D.lat == null ? null : D.lat, lng: D.lng == null ? null : D.lng };
+      const up = { status: 'delivered', deliveredAt: now(), proof };
+      if (cod) up.collected = { amount: +$('#camt').value || 0, mode: $('#cmode').value };
+      step = 'done';
+      try { await KD.update('orders', o.id, up); fullKey = ''; renderFull(); }
+      catch (err) { step = 'proof'; $('#pErr').textContent = 'Could not save: ' + err.message; $('#done').disabled = false; }
+    };
+  }
+  function shrink(file, max, q) { return new Promise((ok, no) => { const img = new Image(); img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); ok(c.toDataURL('image/jpeg', q)); }; img.onerror = no; img.src = URL.createObjectURL(file); }); }
+
+  function failScreen(o) {
+    $('#full').innerHTML = hdr("Can't deliver") + `<div class="pad"><div class="card form"><label>Reason<select id="fr"><option>Customer not reachable</option><option>Customer not at home</option><option>Wrong address</option><option>Customer refused</option><option>Payment not made</option><option>Other</option></select></label><label>Note<input id="fn"></label></div><p class="muted">The admin will see this and arrange a return or re-delivery.</p><button class="btn bad block" id="fgo">Mark as failed</button></div>`;
+    $('#bk').onclick = () => { step = null; fullKey = ''; renderFull(); };
+    $('#fgo').onclick = async () => { await KD.update('orders', o.id, { status: 'failed', failReason: $('#fr').value + ($('#fn').value ? ' — ' + $('#fn').value : ''), failedAt: now() }); closeJob(); };
+  }
+  function doneScreen(o) {
+    $('#full').innerHTML = `<div class="pad" style="text-align:center;min-height:80vh;align-content:center"><div style="font-size:72px">✅</div><h2 style="font-size:26px">Delivered!</h2><p class="muted">${esc(o.id)} · ${esc(o.customer.name)}</p><div class="card"><div class="muted">You earned</div><div class="big" style="color:var(--ok)">${rs(o.driverPay)}</div>${o.collected ? `<div class="muted">Collected ${rs(o.collected.amount)} by ${esc(o.collected.mode)}</div>` : ''}</div><button class="btn p block" id="home">Back to home</button></div>`;
+    $('#home').onclick = closeJob;
+  }
+
+  setInterval(() => { if (me && D) renderFull(); }, 1000);
+
+  /* Demo mode only: no admin screen may be open, so the driver app also runs dispatch locally. */
+  if (KD.mode === 'demo') {
+    const A = { orders: [], drivers: [], fences: [] }; let busy = false;
+    Object.keys(A).forEach(c => KD.watch(c, rows => A[c] = rows));
+    setInterval(async () => {
+      if (busy || !me || (localStorage.getItem('koodai:auto') || '1') !== '1') return; busy = true;
+      try { for (const p of KL.planDispatch(A.orders, A.drivers, A.fences, now(), C)) await KD.update('orders', p.id, p.patch, p.push ? { tried: p.push } : null); } catch (e) {} finally { busy = false; }
+    }, 3000);
+  }
+})();
+
+</script>
+</body>
+</html>
