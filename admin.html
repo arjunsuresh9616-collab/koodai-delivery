@@ -337,6 +337,22 @@ window.KOODAI_CONFIG = {
   addEventListener('storage', e => { if (e.key && e.key.startsWith(LS)) notify(e.key.slice(LS.length)); });
   const filt = (rows, where) => !where ? rows : rows.filter(r => where.every(([f, op, v]) => op === '==' ? r[f] === v : op === 'in' ? v.includes(r[f]) : true));
 
+  // After a password-reset email link: ask for a new password
+  function newPasswordBox() {
+    if (document.getElementById('kdPw')) return;
+    const d = document.createElement('div'); d.id = 'kdPw';
+    d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#120a33aa;display:grid;place-items:center;padding:16px';
+    d.innerHTML = '<form class="card form" style="width:min(380px,100%)"><h3>Set a new password</h3><label>New password<input type="password" name="p1" minlength="6" required autocomplete="new-password"></label><label>Repeat password<input type="password" name="p2" minlength="6" required autocomplete="new-password"></label><p class="muted" id="kdPwMsg"></p><button class="btn p block">Save password</button></form>';
+    document.body.appendChild(d);
+    d.querySelector('form').onsubmit = async e => {
+      e.preventDefault(); const f = e.target, m = d.querySelector('#kdPwMsg');
+      if (f.p1.value !== f.p2.value) { m.textContent = 'The two passwords do not match.'; return; }
+      m.textContent = 'Saving…';
+      const { error } = await sb.auth.updateUser({ password: f.p1.value });
+      if (error) { m.textContent = error.message; return; }
+      d.remove(); alertBar('Password saved. Use it next time you sign in.');
+    };
+  }
   function alertBar(t) { const b = document.getElementById('kdAlert'); if (b) { b.textContent = t; b.hidden = false; setTimeout(() => b.hidden = true, 6000); } else console.warn(t); }
 
   /* ---------- live backend ---------- */
@@ -392,7 +408,7 @@ window.KOODAI_CONFIG = {
 
     /* ---------- sign in ---------- */
     onAuth(cb) {
-      if (live) { let last; const fire = s => { const e = s && s.user ? (s.user.email || '').toLowerCase() : null; if (e !== last) { last = e; cb(e); } }; sb.auth.getSession().then(r => fire(r.data.session)); sb.auth.onAuthStateChange((ev, s) => fire(s)); return; }
+      if (live) { let last; const fire = s => { const e = s && s.user ? (s.user.email || '').toLowerCase() : null; if (e !== last) { last = e; cb(e); } }; sb.auth.getSession().then(r => fire(r.data.session)); sb.auth.onAuthStateChange((ev, s) => { if (ev === 'PASSWORD_RECOVERY') setTimeout(newPasswordBox, 300); fire(s); }); return; }
       const fire = () => cb(localStorage.getItem(LS + 'session:' + location.pathname) || null);
       setTimeout(fire, 0); KD._authCb = fire;
     },
