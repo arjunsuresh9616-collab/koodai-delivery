@@ -141,7 +141,7 @@ main{padding:20px 22px 60px;max-width:1500px}
       <label>Password<input name="pw" type="password" required autocomplete="current-password"></label>
       <p class="muted" id="loginMsg"></p>
       <button class="btn p block">Sign in</button>
-      <div class="row" style="justify-content:center"><button type="button" class="btn ghost" id="signup">First time? Create password</button><button type="button" class="btn ghost" id="forgot">Forgot password?</button></div>
+      <button type="button" class="btn ghost" id="forgot">Forgot password?</button>
     </form>
   </div>
 </section>
@@ -593,7 +593,6 @@ window.KOODAI_CONFIG = {
     e.preventDefault(); const f = e.target; $('#loginMsg').textContent = 'Signing in…';
     try { await KD.signIn(f.email.value, f.pw.value); } catch (err) { $('#loginMsg').textContent = err.message || 'Sign in failed'; }
   };
-  $('#signup').onclick = async () => { const f = $('#loginForm'); if (!f.email.value || f.pw.value.length < 6) { $('#loginMsg').textContent = 'Type your email and a password (6+ characters), then tap this again.'; return; } $('#loginMsg').textContent = 'Creating…'; try { await KD.signUp(f.email.value, f.pw.value); } catch (err) { $('#loginMsg').textContent = err.message; } };
   $('#forgot').onclick = async () => { const em = $('#loginForm').email.value; if (!em) { $('#loginMsg').textContent = 'Type your email first.'; return; } try { await KD.resetPassword(em); $('#loginMsg').textContent = 'Password reset email sent.'; } catch (e) { $('#loginMsg').textContent = e.message; } };
   $('#outBtn').onclick = () => KD.signOut();
   $('#menuBtn').onclick = () => $('#side').classList.toggle('open');
