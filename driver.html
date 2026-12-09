@@ -751,12 +751,16 @@ window.KOODAI_CONFIG = {
   function proofScreen(o) {
     const cod = o.payMode !== 'prepaid';
     $('#full').innerHTML = hdr('Delivery proof') + `<div class="pad">
+      ${cod ? `<div class="card" style="border:2px solid var(--bad);background:#fff6f6"><div class="muted" style="color:var(--bad);font-weight:700">${o.payMode === 'cod' ? 'CASH ON DELIVERY' : 'PAYMENT ON DELIVERY'}</div><div style="font:800 30px Outfit,sans-serif;margin:2px 0 8px">Collect ${rs(o.amount)}</div>
+        <div class="two"><label class="muted">Amount received ₹<input id="camt" type="number" inputmode="decimal" value="${esc(o.amount)}"></label><label class="muted">Paid by<select id="cmode"><option value="cash" ${o.payMode !== 'upi' ? 'selected' : ''}>Cash</option><option value="upi" ${o.payMode === 'upi' ? 'selected' : ''}>UPI</option></select></label></div>
+        <div class="qr" id="qr"></div><p class="muted" id="qrn" style="text-align:center;margin:0"></p>
+        <label style="display:flex;flex-wrap:nowrap;margin-top:10px;font-weight:700;font-size:16px;color:var(--ink,#111);align-items:flex-start;gap:10px;cursor:pointer;background:#fff;border:1px solid #f1c4c4;border-radius:12px;padding:12px"><input type="checkbox" id="cgot" style="width:26px;height:26px;min-height:0;flex:none;margin:0;padding:0"><span id="cgotTxt" style="flex:1">I have received ${rs(o.amount)} in cash from the customer</span></label>
+        <p class="muted" id="cshort" style="color:var(--bad);margin:6px 0 0" hidden></p></div>` : ''}
       <div class="tabs" style="display:flex;background:#f1eff9;border-radius:10px;padding:4px">${[['otp', 'OTP'], ['photo', 'Photo'], ['sig', 'Signature']].map(([k, l], i) => `<button data-pt="${k}" class="btn ghost grow ${i ? '' : 'p'}" style="min-height:40px">${l}</button>`).join('')}</div>
       <div data-pp="otp" class="card" style="text-align:center"><b>Enter customer OTP</b><p class="muted" style="margin-top:2px">The customer received it on WhatsApp / SMS</p><div class="otpbox" id="ob">${[0, 1, 2, 3].map(i => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}">`).join('')}</div><p id="oMsg" class="muted"></p></div>
       <div data-pp="photo" class="card photo" hidden><b>Photo of the delivered package</b><input type="file" accept="image/*" capture="environment" id="ph" style="margin-top:8px"><div id="phv"></div></div>
       <div data-pp="sig" class="card" hidden><div class="row between"><b>Customer signature</b><button class="btn sm" id="sclr">Clear</button></div><canvas class="sig" id="sig" width="600" height="240" style="margin-top:8px"></canvas></div>
       <label class="muted">Remarks (optional)<input id="rem" placeholder="Delivered successfully"></label>
-      ${cod ? `<div class="card"><b>Collect payment</b><div class="two" style="margin-top:8px"><label class="muted">Amount ₹<input id="camt" type="number" value="${esc(o.amount)}"></label><label class="muted">Mode<select id="cmode"><option value="cash" ${o.payMode === 'cod' ? 'selected' : ''}>Cash</option><option value="upi" ${o.payMode === 'upi' ? 'selected' : ''}>UPI</option></select></label></div><div class="qr" id="qr"></div><p class="muted" id="qrn" style="text-align:center;margin:0"></p></div>` : ''}
       <p id="pErr" style="color:var(--bad);margin:0"></p>
       <button class="btn p block" id="done" style="min-height:52px">Complete delivery</button></div>`;
     $('#bk').onclick = () => { step = null; fullKey = ''; renderFull(); };
@@ -772,11 +776,26 @@ window.KOODAI_CONFIG = {
     cv.onpointerup = () => dn = false;
     $('#sclr').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); drawn = false; };
     const qr = () => { const box = $('#qr'); if (!box) return; box.innerHTML = ''; $('#qrn').textContent = ''; if ($('#cmode').value !== 'upi') return; if (!C.upi || !C.upi.id) { $('#qrn').textContent = 'Ask the admin to set the UPI ID in config.js to show a QR.'; return; } const link = `upi://pay?pa=${encodeURIComponent(C.upi.id)}&pn=${encodeURIComponent(C.upi.name || C.brand)}&am=${encodeURIComponent($('#camt').value)}&cu=INR&tn=${encodeURIComponent(o.id)}`; if (window.QRCode) new QRCode(box, { text: link, width: 190, height: 190 }); $('#qrn').textContent = 'Customer scans with GPay / PhonePe / Paytm · ' + C.upi.id; };
-    if (cod) { $('#cmode').onchange = qr; $('#camt').oninput = qr; qr(); }
+    const cashTxt = () => {
+      if (!cod) return;
+      const amt = +$('#camt').value || 0, mode = $('#cmode').value;
+      $('#cgotTxt').textContent = mode === 'upi' ? `I have checked the customer's UPI payment of ${rs(amt)} reached Koodai` : `I have received ${rs(amt)} in cash from the customer`;
+      const short = amt < (+o.amount || 0);
+      $('#cshort').hidden = !short;
+      $('#cshort').textContent = short ? `${rs((+o.amount || 0) - amt)} less than the bill. Write the reason in Remarks.` : '';
+    };
+    if (cod) { $('#cmode').onchange = () => { qr(); cashTxt(); }; $('#camt').oninput = () => { qr(); cashTxt(); }; qr(); cashTxt(); }
     $('#done').onclick = async () => {
       const otpOk = otpVal($('#ob')) === String(o.deliveryOtp);
       if (otpVal($('#ob')).length === 4 && !otpOk) { $('#pErr').textContent = 'OTP does not match.'; return; }
       if (!otpOk && !photo && !drawn) { $('#pErr').textContent = 'Enter the customer OTP, or add a photo or signature.'; return; }
+      if (cod) {
+        const amt = +$('#camt').value;
+        if (!(amt >= 0) || $('#camt').value === '') { $('#pErr').textContent = 'Enter the amount you received.'; return; }
+        if (!$('#cgot').checked) { $('#pErr').textContent = $('#cmode').value === 'upi' ? 'Tick the box after checking the UPI payment.' : 'Collect the cash and tick the box to confirm.'; $('#cgot').focus(); return; }
+        if (amt < (+o.amount || 0) && !$('#rem').value.trim()) { $('#pErr').textContent = 'Amount is less than the bill. Write the reason in Remarks.'; $('#rem').focus(); return; }
+        if (amt > (+o.amount || 0) * 2 + 100) { $('#pErr').textContent = 'That amount looks too high. Check it again.'; return; }
+      }
       $('#done').disabled = true;
       const proof = { otp: otpOk, photo: photo || '', signature: drawn ? cv.toDataURL('image/png') : '', remarks: $('#rem').value.trim(), at: now(), lat: D.lat == null ? null : D.lat, lng: D.lng == null ? null : D.lng };
       const up = { status: 'delivered', deliveredAt: now(), proof };
