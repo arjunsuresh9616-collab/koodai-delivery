@@ -124,6 +124,7 @@ nav.tab svg{width:22px;height:22px}
       <p class="muted" id="lMsg"></p>
       <button class="btn p block" id="lBtn">Sign in</button>
       <button type="button" class="btn ghost" id="lMode">First time? Create password</button>
+      <button type="button" class="btn ghost" id="lForgot">Forgot password?</button>
     </form>
     <div id="demoPick"></div>
   </section>
@@ -524,6 +525,13 @@ window.KOODAI_CONFIG = {
   /* ---------------- sign in ---------------- */
   let signUpMode = false;
   $('#lMode').onclick = () => { signUpMode = !signUpMode; $('#lBtn').textContent = signUpMode ? 'Create password & sign in' : 'Sign in'; $('#lMode').textContent = signUpMode ? 'I already have a password' : 'First time? Create password'; };
+  $('#lForgot').onclick = async () => {
+    const em = $('#lf').email.value.trim();
+    if (!em) { $('#lMsg').textContent = 'Type your email above first, then tap Forgot password.'; return; }
+    $('#lMsg').textContent = 'Sending…';
+    try { await KD.resetPassword(em); $('#lMsg').textContent = 'Reset link sent to ' + em + '. Open the email on this phone and tap the link to set a new password.'; }
+    catch (err) { $('#lMsg').textContent = err.message || 'Could not send the email. Try again in a minute.'; }
+  };
   $('#lf').onsubmit = async e => {
     e.preventDefault(); const f = e.target; $('#lMsg').textContent = 'Please wait…'; unlockAudio();
     try { await (signUpMode ? KD.signUp(f.email.value, f.pw.value) : KD.signIn(f.email.value, f.pw.value)); }
