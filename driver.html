@@ -153,7 +153,7 @@ window.KOODAI_CONFIG = {
     tablePrefix: 'dl_'   // delivery tables sit beside the Fresh Basket tables without touching them
   },
 
-  offerSeconds: 20,          // how long a driver has to accept a new order
+  offerSeconds: 60,          // how long a driver has to accept a new order
   maxPriorityDrivers: 5,     // drivers per fence, in priority order
   maxActivePerDriver: 3,     // a driver gets no new offer above this many open orders
   fallbackNearestKm: 5,      // when no fence driver accepts, offer to nearest online driver within this distance (0 = off)
@@ -346,7 +346,7 @@ window.KOODAI_CONFIG = {
           if (alive) cb(data.map(row));
         };
         const ch = sb.channel(col + '-' + newId()).on('postgres_changes', { event: '*', schema: 'public', table: T(col) }, () => { clearTimeout(t); t = setTimeout(load, 250); }).subscribe();
-        load(); const iv = setInterval(load, 30000);
+        load(); const iv = setInterval(load, APP === 'driver' ? 5000 : 10000); // backup check in case live updates are slow
         return () => { alive = false; clearInterval(iv); sb.removeChannel(ch); };
       }
       const l = { cb, where }; (listeners[col] = listeners[col] || []).push(l);
