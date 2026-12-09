@@ -323,7 +323,9 @@ window.KOODAI_CONFIG = {
   function alertBar(t) { const b = document.getElementById('kdAlert'); if (b) { b.textContent = t; b.hidden = false; setTimeout(() => b.hidden = true, 6000); } else console.warn(t); }
 
   /* ---------- live backend ---------- */
-  if (live) sb = window.supabase.createClient(SB.url, SB.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+  // each app keeps its own login, so signing out of the Driver app never signs out the Admin app (same website)
+  const APP = /driver/i.test(location.pathname) ? 'driver' : 'admin';
+  if (live) sb = window.supabase.createClient(SB.url, SB.anonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'koodai-' + APP + '-auth' } });
   const COL = { driverId: 'driver_id', offerDriver: 'offer_driver', email: 'email', status: 'status' };
   const fail = e => { if (e) throw new Error(e.message || String(e)); };
   const T = col => (SB.tablePrefix == null ? 'dl_' : SB.tablePrefix) + col; // delivery tables live beside Fresh Basket tables
@@ -532,7 +534,7 @@ window.KOODAI_CONFIG = {
     if (!email) { me = null; D = null; $('#app').hidden = true; $('#tabs').hidden = true; $('#full').hidden = true; $('#login').hidden = false; demoPicker(); return; }
     me = email;
     const d = await KD.get('drivers', email);
-    if (!d) { $('#lMsg').textContent = email + ' is not registered as a driver. Ask your admin to add this email.'; KD.signOut(); return; }
+    if (!d) { $('#lMsg').textContent = email + ' is not registered as a driver. Ask your admin to add this email in Admin → Drivers.'; KD.signOut(); return; }
     $('#login').hidden = true; $('#app').hidden = false; $('#tabs').hidden = false;
     unsub.push(KD.watch('drivers', rows => { D = rows[0] || D; if (D && D.online && !gpsId) startGps(); render(); }, [['email', '==', me]]));
     const merge = () => { O = Object.assign({}, oA, oB); render(); };
